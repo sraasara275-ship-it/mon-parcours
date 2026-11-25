@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Test d'orientation - MonParcours</title>
+
+    <link rel="stylesheet" href="test.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <nav class="navbar">
+
+            <a href="accueil1.html" class="logo">
+                <i class="fa-solid fa-compass"></i>
+                <span>MonParcours</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"
+                aria-controls="navLinks">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="accueil1.html">Accueil</a></li>
+                <li><a href="test.html">Test d'orientation</a></li>
+                <li><a href="filieres.html">Filières et écoles</a></li>
+                <li><a href="#">Conseils</a></li>
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main class="conteneur">
+
+        <section class="introduction">
+
+            <h1>Test d'orientation</h1>
+
+            <p>
+                Découvre les domaines qui correspondent le mieux
+                à tes intérêts, à tes compétences et à tes préférences.
+            </p>
+
+            <p class="note">
+                Réponds simplement aux questions. Il n'y a pas de bonnes
+                ou de mauvaises réponses.
+            </p>
+
+        </section>
+
+        <form id="testForm">
+
+            <!-- PARTIE 1 : CENTRES D'INTÉRÊT -->
+
+            <section class="partie-test">
+
+                <h2>1. Mes centres d'intérêt</h2>
+
+                <p class="note">
+                    Quelles activités et quels sujets t'intéressent le plus ?
+                </p>
+
+                <div class="question-card">
+
+                    <h3>1. Qu'est-ce que tu aimes faire pendant ton temps libre ?</h3>
+
+                    <select class="reponse" name="q1" required>
+                        <option value="">Choisis une réponse</option>
+                        <option value="sciences">Faire des expériences et découvrir la nature</option>
+                        <option value="informatique">Utiliser l'ordinateur et découvrir la technologie</option>
+                        <option value="lettres">Lire des livres et apprendre des langues</option>
+                        <option value="commerce">Organiser des activités et lancer des projets</option>
+                    </select>
+
+                </div>
+
+                <div class="question-card">
+
+                    <h3>2. Quelle matière préfères-tu à l'école ?</h3>
+
+                    <select class="reponse" name="q2" required>
+                        <option value="">Choisis une réponse</option>
+                        <option value="sciences">Les mathématiques et les sciences</option>
+                        <option value="lettres">Le français, l'arabe et les langues</option>
+                        <option value="sciences_humaines">L'histoire et la géographie</option>
+                        <option value="commerce">L'économie et la gestion</option>
+                        <option value="sante">Les sciences de la vie et du corps humain</option>
+                    </select>
+
+                </div>
+
+                <div class="question-card">
+
+                    <h3>3. Quel sujet aimerais-tu découvrir davantage ?</h3>
+
+                    <select class="reponse" name="q3" required>
+                        <option value="">Choisis une réponse</option>
+                        <option value="informatique">Les ordinateurs et les nouvelles technologies</option>
+                        <option value="lettres">La littérature et les langues étrangères</option>
+                        <option value="sciences_humaines">L'histoire, les sociétés et les cultures</option>
+                        <option value="sante">La santé et le fonctionnement du corps humain</option>
+                        <option value="education">L'éducation et les méthodes d'apprentissage</option>
+                    </select>
+
+                </div>
+
+                <div class="question-card">
+
+                    <h3>4. Quel type de projet aimerais-tu réaliser ?</h3>
+
+                    <select class="reponse" name="q4" required>
+                        <option value="">Choisis une réponse</option>
+                        <option value="sciences">Réaliser une expérience scientifique</option>
+                        <option value="informatique">Créer un site web ou une application</option>
+                        <option value="commerce">Créer une petite entreprise</option>
+                        <option value="lettres">Écrire une histoire ou un article</option>
+                        <option value="education">Préparer une activité pour aider les élèves</option>
+                    </select>
+
+                </div>
+
+                <div class="question-card">
+
+                    <h3>5. Quel métier aimerais-tu mieux connaître ?</h3>
+
+                    <select class="reponse" name="q5" required>
+                        <option value="">Choisis une réponse</option>
+                        <option value="sante">Médecin ou infirmier</option>
+                        <option value="informatique">Développeur informatique</option>
+                        <option value="lettres">Traducteur ou journaliste</option>
+                        <option value="commerce">Entrepreneur ou responsable commercial</option>
+                        <option value="sciences_humaines">Avocat ou historien</option>
+                        <option value="education">Enseignant</option>
+                    </select>
+
+                </div>
+
+            </section>
+
+
+            <!-- PARTIE 2 : COMPÉTENCES -->
+
+            <section class="partie-test">
+
+                <h2>2. Mes compétences</h2>
+
+                <p class="note">
+                    Qu'est-ce que tu sais faire ou que tu aimerais développer ?
+                </p>
+
+                <div class="question-card">
+
+                    <h3>6. Dans quoi es-tu le plus à l'aise ?</h3>
+
+                    <select class="reponse" name="q6" required>
+                        <option value="">Choisis une réponse</option>
+                        <option value="sciences">Résoudre des problèmes et faire des calculs</option>
+                        <option value="lettres">Lire, écrire et bien m'exprimer</option>
+                        <option value="informatique">Utiliser les outils numériques</option>
+                        <option value="commerce">Organiser et prendre des initiatives</option>
+                        <option value="sciences_humaines">Comprendre les situations et donner mon avis</option>
+                    </select>
+
+                </div>
+
+                <div class="question-card">
+
+                    <h3>7. Quand tu rencontres un problème, que fais-tu ?</h3>
+
+                    <select class="reponse" name="q7" required>
+                        <option value="">Choisis une réponse</option>
+                        <option value="sciences">Je cherche une solution logique</option>
+                        <option value="informatique">Je cherche une solution avec la technologie</option>
+                        <option value="lettres">Je lis et je cherche des informations</option>
+                        <option value="sciences_humaines">J'analyse la situation et j'écoute les autres</option>
+                        <option value="commerce">Je propose des idées et je prends des initiatives</option>
+                    </select>
+
+                </div>
+
+                <div class="question-card">
+
+                    <h3>8. Quelle qualité te décrit le mieux ?</h3>
+
+                    <select class="reponse" name="q8" required>
+                        <option value="">Choisis une réponse</option>
+                        <option value="sciences">Je suis curieux et j'aime comprendre</option>
+                        <option value="sante">Je suis patient et j'aime aider les autres</option>
+                        <option value="commerce">Je suis organisé et dynamique</option>
+                        <option value="lettres">Je suis créatif et j'aime communiquer</option>
+                        <option value="informatique">Je suis logique et j'aime chercher des solutions</option>
+                    </select>
+
+                </div>
+
+                <div class="question-card">
+
+                    <h3>9. Quelle activité aimerais-tu améliorer ?</h3>
+
+                    <select class="reponse" name="q9" required>
+                        <option value="">Choisis une réponse</option>
+                        <option value="informatique">Apprendre à programmer</option>
+                        <option value="lettres">Améliorer mon niveau en langues</option>
+                        <option value="commerce">Apprendre à gérer un projet</option>
+                        <option value="sante">Mieux comprendre la santé et le corps humain</option>
+                        <option value="education">Apprendre à expliquer et à transmettre des connaissances</option>
+                    </select>
+
+                </div>
+
+                <div class="question-card">
+
+                    <h3>10. Dans un travail de groupe, quel rôle préfères-tu ?</h3>
+
+                    <select class="reponse" name="q10" required>
+                        <option value="">Choisis une réponse</option>
+                        <option value="sciences">Analyser les informations</option>
+                        <option value="informatique">Trouver des solutions techniques</option>
+                        <option value="commerce">Organiser le travail de l'équipe</option>
+                        <option value="lettres">Présenter les idées et communiquer</option>
+                        <option value="sante">Écouter et aider les membres du groupe</option>
+                        <option value="education">Expliquer les choses aux autres</option>
+                    </select>
+
+                </div>
+
+            </section>
+
+
+            <!-- PARTIE 3 : PRÉFÉRENCES DE TRAVAIL -->
+
+            <section class="partie-test">
+
+                <h2>3. Mes préférences</h2>
+
+                <p class="note">
+                    Quel environnement et quel type de travail te plaisent ?
+                </p>
+
+                <div class="question-card">
+
+                    <h3>11. Dans quel endroit aimerais-tu travailler plus tard ?</h3>
+
+                    <select class="reponse" name="q11" required>
+                        <option value="">Choisis une réponse</option>
+                        <option value="sciences">Dans un laboratoire scientifique</option>
+                        <option value="informatique">Dans une entreprise technologique</option>
+                        <option value="sante">Dans un hôpital ou un centre de santé</option>
+                        <option value="commerce">Dans une entreprise ou mon propre projet</option>
+                        <option value="education">Dans une école ou un établissement d'enseignement</option>
+                        <option value="lettres">Dans un centre culturel ou un média</option>
+                    </select>
+
+                </div>
+
+                <div class="question-card">
+
+                    <h3>12. Quel type de travail préfères-tu ?</h3>
+
+                    <select class="reponse" name="q12" required>
+                        <option value="">Choisis une réponse</option>
+                        <option value="sciences">Faire des recherches et des expériences</option>
+                        <option value="informatique">Créer et utiliser des outils numériques</option>
+                        <option value="sante">Prendre soin des personnes</option>
+                        <option value="lettres">Lire, écrire et communiquer</option>
+                        <option value="commerce">Gérer des activités et des projets</option>
+                        <option value="sciences_humaines">Étudier la société et les comportements</option>
+                    </select>
+
+                </div>
+
+                <div class="question-card">
+
+                    <h3>13. Comment préfères-tu apprendre ?</h3>
+
+                    <select class="reponse" name="q13" required>
+                        <option value="">Choisis une réponse</option>
+                        <option value="sciences">En faisant des exercices et des expériences</option>
+                        <option value="informatique">En utilisant des outils numériques</option>
+                        <option value="lettres">En lisant et en discutant</option>
+                        <option value="education">En expliquant les leçons et en aidant les autres</option>
+                        <option value="sciences_humaines">En observant et en échangeant des idées</option>
+                    </select>
+
+                </div>
+
+                <div class="question-card">
+
+                    <h3>14. Quel objectif est le plus important pour toi ?</h3>
+
+                    <select class="reponse" name="q14" required>
+                        <option value="">Choisis une réponse</option>
+                        <option value="sciences">Découvrir et comprendre le monde</option>
+                        <option value="sante">Aider les personnes et améliorer leur santé</option>
+                        <option value="commerce">Créer un projet et réussir professionnellement</option>
+                        <option value="lettres">Partager mes idées et découvrir les cultures</option>
+                        <option value="education">Transmettre mes connaissances</option>
+                        <option value="sciences_humaines">Défendre les droits et aider la société</option>
+                    </select>
+
+                </div>
+
+                <div class="question-card">
+
+                    <h3>15. Si tu pouvais choisir une activité pour ton avenir, laquelle choisirais-tu ?</h3>
+
+                    <select class="reponse" name="q15" required>
+                        <option value="">Choisis une réponse</option>
+                        <option value="sciences">Travailler dans les sciences et la recherche</option>
+                        <option value="informatique">Créer des solutions technologiques</option>
+                        <option value="sante">Travailler dans le domaine de la santé</option>
+                        <option value="commerce">Diriger une entreprise ou gérer des projets</option>
+                        <option value="lettres">Travailler avec les langues et la littérature</option>
+                        <option value="sciences_humaines">Travailler dans le droit ou les sciences humaines</option>
+                        <option value="education">Enseigner et transmettre des connaissances</option>
+                    </select>
+
+                </div>
+
+            </section>
+
+
+            <div class="question-card">
+                <p class="note">
+                    Prends ton temps et choisis la réponse qui te correspond le mieux.
+                </p>
+
+                <button type="submit">
+                    Voir mes résultats
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+
+    <script src="test.js"></script>
+
+</body>
+
+</html>

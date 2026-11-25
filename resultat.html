@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mes résultats | MonParcours</title>
+
+    <link rel="stylesheet" href="resultat.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">
+                <i class="fa-solid fa-compass"></i>
+            </span>
+            <span>MonParcours</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false"
+            aria-controls="navLinks">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="test.html">Test d'orientation</a></li>
+            <li><a href="filieres.html">Filières et écoles</a></li>
+            <li><a href="conseils.html">Conseils</a></li>
+        </ul>
+
+    </nav>
+</header>
+
+
+
+    <main class="conteneur">
+
+        <section class="introduction">
+            <span class="petit-titre">VOTRE AVENIR COMMENCE ICI</span>
+
+            <h1>Découvrez vos résultats</h1>
+
+            <p>
+                Voici une analyse de vos réponses pour vous aider
+                à découvrir les domaines qui correspondent à vos intérêts.
+            </p>
+        </section>
+
+        <!-- Graphique circulaire -->
+        <section class="carte-resultat graphique-section">
+
+            <h2>Répartition de vos domaines</h2>
+
+            <p class="description">
+                Découvrez la répartition de vos préférences en pourcentage.
+            </p>
+
+            <div class="graphique-conteneur">
+
+                <div id="graphiqueCamembert" class="camembert">
+
+                    <div class="centre-camembert">
+                        <strong>100%</strong>
+                        <span>VOS RÉPONSES</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="legendeDomaines" class="legende-domaines"></div>
+
+        </section>
+
+        <!-- Profil personnel -->
+        <section class="carte-resultat">
+
+            <h2>Votre profil personnel</h2>
+
+            <p id="profil">Chargement...</p>
+
+        </section>
+
+        <!-- Domaine recommandé -->
+        <section class="carte-resultat">
+
+            <h2>Votre domaine recommandé</h2>
+
+            <p id="domaine">Chargement...</p>
+
+        </section>
+
+        <!-- Formations -->
+        <section class="carte-resultat">
+
+            <h2>Formations à explorer</h2>
+
+            <div id="formations">Chargement...</div>
+
+        </section>
+
+        <p class="note">
+            Ces recommandations sont indicatives. Votre choix doit également
+            prendre en compte vos résultats scolaires et les conditions d'admission.
+        </p>
+
+        <div class="actions">
+            <a href="test.html" class="bouton">
+                <span>Refaire le test</span>
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 MonParcours - Construisez votre avenir.</p>
+    </footer>
+
+    <script src="resultat.js"></script>
+
+</body>
+
+</html>
