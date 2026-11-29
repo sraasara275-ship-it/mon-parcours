@@ -5,27 +5,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#064b35">
 
-    <title>Conseils - Mon Parcour</title>
+    <title>Conseils - Mon Parcours</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <link rel="stylesheet" href="conseils.css">
 </head>
 
-<body>
+<body id="haut">
 
     <!-- BARRE DE NAVIGATION -->
-
     <header class="site-header">
 
         <nav class="navbar">
 
             <a href="index.html" class="logo">
                 <i class="fa-solid fa-compass"></i>
-                Mon Parcour
+                <span>Mon Parcours</span>
             </a>
 
             <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
@@ -36,11 +42,11 @@
 
                 <li><a href="index.html">Accueil</a></li>
 
-                <li><a href="test.html">Test d'Orientation</a></li>
+                <li><a href="test.html">Test d'orientation</a></li>
 
-                <li><a href="filieres.html">Filières et Écoles</a></li>
+                <li><a href="filieres.html">Filières et établissements</a></li>
 
-                <li><a href="conseils.html" class="active">Conseils</a></li>
+                <li><a href="consiel.html" class="active">Conseils</a></li>
 
             </ul>
 
@@ -50,11 +56,9 @@
 
 
     <!-- CONTENU PRINCIPAL -->
-
     <main class="conteneur">
 
         <section class="introduction">
-
 
             <h2>
                 Découvrez les étapes essentielles pour faire le bon choix
@@ -65,7 +69,6 @@
 
 
         <!-- LISTE DES CONSEILS -->
-
         <section class="timeline">
 
             <div class="step">
@@ -190,19 +193,40 @@
 
         </section>
 
-
-       
-
     </main>
 
 
-    <!-- FOOTER -->
+    <!-- FOOTER UNIFIÉ -->
+<footer class="site-footer">
+    <div class="footer-cartes">
+        <section class="footer-card" id="apropos">
+            <div class="footer-card-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></div>
+            <div class="footer-card-content">
+                <h2>À propos de nous</h2>
+                <p>Mon Parcours est un projet conçu pour accompagner les élèves dans leur orientation et les aider à
+                    découvrir les possibilités après le baccalauréat.</p>
+            </div>
+        </section>
 
-    <footer class="footer">
+        <section class="footer-card" id="contact">
+            <div class="footer-card-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></div>
+            <div class="footer-card-content">
+                <h2>Contact</h2>
+                <p>Une question ou une remarque ? Notre équipe sera ravie de te lire.</p>
+                <a class="footer-action" href="mailto:monparcours.contact@gmail.com">
+                    Envoyer un message <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </section>
+    </div>
 
-        © 2026 Mon Parcour – Tous droits réservés
+    <div class="footer-bottom">
+        <a href="index.html" class="footer-brand"><i class="fa-solid fa-leaf" aria-hidden="true"></i>Mon Parcours</a>
+        <p class="copyright">© 2026 Mon Parcours – Tous droits réservés</p>
+        <a class="footer-top-link" href="#haut">Retour en haut ↑</a>
+    </div>
+</footer>
 
-    </footer>
 
 
     <script src="conseils.js"></script>

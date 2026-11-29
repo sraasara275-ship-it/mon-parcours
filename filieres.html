@@ -1,107 +1,319 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="theme-color" content="#064b35">
+
+    <title>Filières et établissements - Mon Parcours</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript -->
     <script src="script.js" defer></script>
+
 </head>
-<body>
-     <header>
 
-        <a href="index.html" class="logo">
-            <i class="fa-solid fa-compass"></i>
-            <span>MonParcours</span>
-        </a>
+<body id="haut">
 
-        <nav>
-            <a href="index.html">Accueil</a>
-            <a href="test1.html">Test d'orientation</a>
-            <a href="filieres.html">Filières et écoles</a>
-            <a href="consiel.html">Conseils</a>
-        </nav>
+    <!-- =====================================
+         NAVBAR
+    ====================================== -->
+
+    <header class="site-header">
+
+        <div class="navbar">
+
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-compass"></i>
+                <span>Mon Parcours</span>
+            </a>
+
+            <nav>
+                <ul class="nav-links">
+
+                    <li>
+                        <a href="index.html">Accueil</a>
+                    </li>
+
+                    <li>
+                        <a href="test.html">Test d'orientation</a>
+                    </li>
+
+                    <li>
+                        <a href="filieres.html" class="active">
+                            Filières et établissements
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="consiel.html">Conseils</a>
+                    </li>
+
+                </ul>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
 
     </header>
+
+
+    <!-- =====================================
+         CONTENU PRINCIPAL
+    ====================================== -->
+
     <main class="container">
 
-    <h1 >Choisis ta filière</h1>
+        <h1>Choisis ta filière</h1>
 
-    <p>
-        Sélectionne ta filière pour découvrir
-        les établissements accessibles après le bac.
-    </p>
+        <p>
+            Sélectionne ta filière pour découvrir
+            les établissements accessibles après le bac.
+        </p>
 
-</main>
+    </main>
 
-<div class="filieres-grid">
 
-    <div class="filiere-card">
-        <h2 >Sciences Mathématiques A</h2>
-        <p>Mathématiques et sciences.</p>
-        <button  class="choisir-btn" data-filiere="Sciences Mathématiques A">Choisir cette filière</button>
+    <!-- =====================================
+         CARTES DES FILIÈRES
+    ====================================== -->
+
+    <div class="filieres-grid">
+
+        <div class="filiere-card">
+
+            <h2>Sciences Mathématiques A</h2>
+
+            <p>Mathématiques et sciences.</p>
+
+            <button class="choisir-btn" data-filiere="Sciences Mathématiques A">
+                Choisir cette filière
+            </button>
+
+        </div>
+
+
+        <div class="filiere-card">
+
+            <h2>Sciences Mathématiques B</h2>
+
+            <p>Mathématiques et sciences appliquées.</p>
+
+            <button class="choisir-btn" data-filiere="Sciences Mathématiques B">
+                Choisir cette filière
+            </button>
+
+        </div>
+
+
+        <div class="filiere-card">
+
+            <h2>Sciences Physiques</h2>
+
+            <p>Découvre les formations scientifiques.</p>
+
+            <button class="choisir-btn" data-filiere="Sciences Physiques (PC) ">
+                Choisir cette filière
+            </button>
+
+        </div>
+
+
+        <div class="filiere-card">
+
+            <h2>Sciences de la Vie et de la Terre</h2>
+
+            <p>Explore la biologie et les sciences naturelles.</p>
+
+            <button class="choisir-btn" data-filiere="Sciences de la Vie et de la Terre (SVT)">
+                Choisir cette filière
+            </button>
+
+        </div>
+
+
+        <div class="filiere-card">
+
+            <h2>Lettres</h2>
+
+            <p>Langues, littérature et expression.</p>
+
+            <button class="choisir-btn" data-filiere="lettres">
+                Choisir cette filière
+            </button>
+
+        </div>
+
+
+        <div class="filiere-card">
+
+            <h2>Sciences Humaines</h2>
+
+            <p>Découvre la société et le comportement humain.</p>
+
+            <button class="choisir-btn" data-filiere="Sciences Humaines">
+                Choisir cette filière
+            </button>
+
+        </div>
+
+
+        <div class="filiere-card">
+
+            <h2>Économie et Comptabilité</h2>
+
+            <p>Économie, gestion et comptabilité.</p>
+
+            <button class="choisir-btn" data-filiere="Économie et Comptabilité">
+                Choisir cette filière
+            </button>
+
+        </div>
+
+
+        <div class="filiere-card">
+
+            <h2>Sciences et Technologies</h2>
+
+            <p>Technologie et domaines techniques.</p>
+
+            <button class="choisir-btn" data-filiere="Sciences et Technologies">
+                Choisir cette filière
+            </button>
+
+        </div>
+
+
+        <div class="filiere-card">
+
+            <h2>Enseignement originel</h2>
+
+            <p>Découvre les formations correspondantes.</p>
+
+            <button class="choisir-btn" data-filiere="Enseignement originel">
+                Choisir cette filière
+            </button>
+
+        </div>
+
+
+        <div class="filiere-card">
+
+            <h2>Baccalauréat professionnel</h2>
+
+            <p>Formations professionnelles et pratiques.</p>
+
+            <button class="choisir-btn" data-filiere="Baccalauréat professionnel">
+                Choisir cette filière
+            </button>
+
+        </div>
+
     </div>
 
-    <div class="filiere-card">
-        <h2>Sciences Mathématiques B</h2>
-        <p>Mathématiques et sciences appliquées.</p>
-        <button  class="choisir-btn" data-filiere="Sciences Mathématiques B">Choisir cette filière</button>
-    </div>
 
-    <div class="filiere-card">
-        <h2>Sciences Physiques </h2>
-        <p>Découvre les formations scientifiques.</p>
-        <button class="choisir-btn" data-filiere="Sciences Physiques (PC) ">Choisir cette filière</button>
-    </div>
+    <!-- Message -->
+    <div id="message"></div>
 
-    <div class="filiere-card">
-        <h2>Sciences de la Vie et de la Terre</h2>
-        <p>Explore la biologie et les sciences naturelles.</p>
-        <button class="choisir-btn" data-filiere="Sciences de la Vie et de la Terre (SVT)">Choisir cette filière</button>
-    </div>
 
-    <div class="filiere-card">
-        <h2>Lettres</h2>
-        <p>Langues, littérature et expression.</p>
-        <button  class="choisir-btn"  data-filiere="lettres">Choisir cette filière</button>
-    </div>
+    <!-- =====================================
+         FOOTER COMMUN
+    ====================================== -->
 
-    <div class="filiere-card">
-        <h2>Sciences Humaines</h2>
-        <p>Découvre la société et le comportement humain.</p>
-        <button  class="choisir-btn" data-filiere="Sciences Humaines">Choisir cette filière</button>
-    </div>
+    <footer class="site-footer">
 
-    <div class="filiere-card">
-        <h2>Économie et Comptabilité</h2>
-        <p>Économie, gestion et comptabilité.</p>
-        <button  class="choisir-btn" data-filiere="Économie et Comptabilité">Choisir cette filière</button>
-    </div>
+        <div class="footer-cartes">
 
-    <div class="filiere-card">
-        <h2>Sciences et Technologies</h2>
-        <p>Technologie et domaines techniques.</p>
-        <button class="choisir-btn"  data-filiere="Sciences et Technologies">Choisir cette filière</button>
-    </div>
+            <section class="footer-card" id="apropos">
 
-    <div class="filiere-card">
-        <h2>Enseignement originel</h2>
-        <p>Découvre les formations correspondantes.</p>
-        <button  class="choisir-btn"  data-filiere="Enseignement originel">Choisir cette filière</button>
-    </div>
+                <div class="footer-card-icon">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                </div>
 
-    <div class="filiere-card">
-        <h2>Baccalauréat professionnel</h2>
-        <p>Formations professionnelles et pratiques.</p>
-        <button  class="choisir-btn" data-filiere="Baccalauréat professionnel">Choisir cette filière</button>
-    </div>
+                <div class="footer-card-content">
 
-</div>
+                    <h2>À propos de nous</h2>
 
-<div id="message"></div>
- <footer>
-        © 2026 MonParcours – Tous droits réservés
+                    <p>
+                        Mon Parcours est un projet conçu pour accompagner
+                        les élèves dans leur orientation et les aider à
+                        découvrir les possibilités après le baccalauréat.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <section class="footer-card" id="contact">
+
+                <div class="footer-card-icon">
+                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                </div>
+
+                <div class="footer-card-content">
+
+                    <h2>Contact</h2>
+
+                    <p>
+                        Une question ou une remarque ?
+                        Notre équipe sera ravie de te lire.
+                    </p>
+
+                    <a class="footer-action" href="mailto:monparcours.contact@gmail.com">
+
+                        Envoyer un message
+
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <a href="index.html" class="footer-brand">
+
+                <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+
+                Mon Parcours
+
+            </a>
+
+            <p class="copyright">
+                © 2026 Mon Parcours – Tous droits réservés
+            </p>
+
+            <a class="footer-top-link" href="#haut">
+                Retour en haut ↑
+            </a>
+
+        </div>
+
     </footer>
 
 </body>
+
 </html>

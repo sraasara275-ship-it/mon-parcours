@@ -3,18 +3,25 @@
 ===================================== */
 
 :root {
-    --vert-fonce: #286b43;
+    --vert-fonce: #145b3b;
+    --vert-footer: #064b35;
     --vert-principal: #3d9960;
-    --vert-clair: #a8d5b5;
+    --vert-clair: #dff0df;
     --blanc: #ffffff;
     --texte: #294235;
     --texte-doux: #718276;
+    --bordure: #dce9dc;
+    --ombre: 0 10px 35px rgba(40, 90, 55, 0.09);
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -26,6 +33,16 @@ body {
     overflow-x: hidden;
     background: #f4faf4;
 }
+
+/* Police uniforme sur toute la page */
+body,
+button,
+input,
+select,
+textarea {
+    font-family: 'Poppins', sans-serif;
+}
+
 
 /* =====================================
    2. FOND ANIMÉ
@@ -96,42 +113,51 @@ body::after {
     }
 }
 
+
 /* =====================================
-   3. NAVBAR MONPARCOURS
+   3. NAVBAR
+===================================== */
+
+/* =====================================
+   3. NAVBAR
 ===================================== */
 
 .site-header {
     width: 100%;
-    height: 106px;
-    padding: 0 4.5%;
-    background: #ffffff;
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 100;
+    background: rgba(255, 255, 255, 0.91);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.07);
 }
 
 .navbar {
-    max-width: 1650px;
-    height: 100%;
+    max-width: 1250px;
+    min-height: 76px;
     margin: auto;
+    padding: 12px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 24px;
 }
 
 .logo {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 14px;
+    gap: 10px;
+    color: var(--vert-fonce);
+    font-size: 23px;
+    font-weight: 700;
     text-decoration: none;
-    color: #286b43;
-    font-size: 34px;
-    font-weight: 800;
+    white-space: nowrap;
 }
 
 .logo-icon {
-    width: 38px;
-    height: 38px;
-    background: #286b43;
+    width: 40px;
+    height: 40px;
+    background: var(--vert-fonce);
     color: white;
     border-radius: 50%;
     display: flex;
@@ -143,9 +169,9 @@ body::after {
 
 .nav-links {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    gap: 42px;
+    justify-content: flex-end;
+    gap: 22px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -156,22 +182,44 @@ body::after {
 }
 
 .nav-links a {
+    color: #354638;
     text-decoration: none;
-    color: #394b3e;
-    font-size: 20px;
+    font-size: 14px;
     font-weight: 500;
-    transition: 0.3s;
+    transition: color 0.25s ease;
+    position: relative;
 }
 
 .nav-links a:hover {
-    color: #27834b;
+    color: var(--vert-principal);
+}
+
+.nav-links a.active {
+    color: #354638;
+    font-weight: 500;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -9px;
+    width: 0;
+    height: 2px;
+    background: var(--vert-principal);
+    border-radius: 5px;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
 }
 
 .menu-toggle {
     display: none;
     background: transparent;
     border: none;
-    color: #286b43;
+    color: var(--vert-fonce);
     font-size: 25px;
     cursor: pointer;
 }
@@ -182,13 +230,13 @@ body::after {
 
 .conteneur {
     width: 90%;
-    max-width: 1500px;
-    margin: 35px auto 70px;
+    max-width: 1200px;
+    margin: 45px auto 75px;
 }
 
 .introduction {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 42px;
 }
 
 .petit-titre {
@@ -200,7 +248,8 @@ body::after {
 
 .introduction h1 {
     color: var(--vert-fonce);
-    font-size: 36px;
+    font-size: 38px;
+    font-weight: 800;
     margin: 12px 0;
 }
 
@@ -208,27 +257,29 @@ body::after {
     color: var(--texte-doux);
     max-width: 750px;
     margin: auto;
-    line-height: 1.8;
+    line-height: 1.9;
     font-size: 14px;
 }
 
+
 /* =====================================
-   5. CARTES
+   5. CARTES DE RÉSULTATS
 ===================================== */
 
 .carte-resultat {
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(255, 255, 255, 0.85);
     border-radius: 22px;
-    padding: 40px;
+    padding: 35px;
     margin-bottom: 25px;
-    box-shadow: 0 10px 35px rgba(40, 90, 55, 0.09);
+    box-shadow: var(--ombre);
     backdrop-filter: blur(10px);
 }
 
 .carte-resultat h2 {
     color: var(--vert-fonce);
     font-size: 21px;
+    font-weight: 700;
     margin-bottom: 10px;
 }
 
@@ -238,9 +289,34 @@ body::after {
     line-height: 1.9;
 }
 
+.titre-carte {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 15px;
+}
+
+.titre-carte h2 {
+    margin: 0;
+}
+
+.icone-carte {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--vert-clair);
+    color: var(--vert-fonce);
+    border-radius: 13px;
+    font-size: 18px;
+}
+
 .description {
     margin-bottom: 25px;
 }
+
 
 /* =====================================
    6. DIAGRAMME CIRCULAIRE
@@ -296,12 +372,13 @@ body::after {
     font-weight: 600;
 }
 
+
 /* =====================================
    7. LÉGENDE DES DOMAINES
 ===================================== */
 
 .legende-domaines {
-    max-width: 600px;
+    max-width: 650px;
     margin: 20px auto 0;
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -314,10 +391,17 @@ body::after {
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 12px 15px;
+    padding: 13px 15px;
     background: #f6faf6;
+    border: 1px solid #edf4ed;
     border-radius: 12px;
     font-size: 13px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.legende-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(40, 90, 55, 0.08);
 }
 
 .legende-nom {
@@ -337,10 +421,96 @@ body::after {
 .legende-pourcentage {
     color: var(--vert-fonce);
     font-weight: 700;
+    white-space: nowrap;
 }
 
+
 /* =====================================
-   8. NOTE ET BOUTONS
+   8. DOMAINE RECOMMANDÉ
+===================================== */
+
+.domaine-carte {
+    border-left: 5px solid var(--vert-principal);
+}
+
+#domaine {
+    color: var(--vert-fonce);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+
+/* =====================================
+   9. FORMATIONS
+===================================== */
+
+#formations {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.formation-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 16px;
+    background: #f5faf5;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    color: var(--texte);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.formation-item i {
+    color: var(--vert-principal);
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+
+/* =====================================
+   10. MESSAGE SANS RÉSULTAT
+===================================== */
+
+.message-vide {
+    max-width: 650px;
+    margin: 35px auto 70px;
+    padding: 45px 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 22px;
+    box-shadow: var(--ombre);
+}
+
+.message-vide[hidden] {
+    display: none;
+}
+
+.message-vide>i {
+    font-size: 42px;
+    color: var(--vert-principal);
+    margin-bottom: 18px;
+}
+
+.message-vide h2 {
+    color: var(--vert-fonce);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.message-vide p {
+    color: var(--texte-doux);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   11. NOTE ET BOUTONS
 ===================================== */
 
 .note {
@@ -359,6 +529,10 @@ body::after {
 }
 
 .bouton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     text-decoration: none;
     background: linear-gradient(135deg, #286b43, #4ca76a);
     color: white;
@@ -367,7 +541,7 @@ body::after {
     font-size: 14px;
     font-weight: 600;
     box-shadow: 0 7px 20px rgba(40, 107, 67, 0.2);
-    transition: 0.3s;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .bouton:hover {
@@ -375,42 +549,196 @@ body::after {
     box-shadow: 0 10px 25px rgba(40, 107, 67, 0.3);
 }
 
+
 /* =====================================
-   9. FOOTER
+   12. FOOTER COMMUN
 ===================================== */
 
-.footer {
-    text-align: center;
-    padding: 20px;
-    color: var(--vert-fonce);
-    font-size: 12px;
+.site-footer {
+    position: relative;
+    margin-top: 12px;
+    padding: 48px 22px 22px;
+    color: white;
+    background: var(--vert-footer);
+    overflow: hidden;
 }
 
+.site-footer::before {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 260px;
+    top: -175px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(112, 190, 120, 0.18);
+    filter: blur(55px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.footer-cartes {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 920px);
+    margin: 0 auto 38px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.footer-card {
+    min-height: 175px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 25px;
+    color: var(--texte);
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.13);
+}
+
+.footer-card-icon {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: var(--vert-footer);
+    border-radius: 50%;
+    font-size: 23px;
+}
+
+.footer-card-content h2 {
+    color: var(--vert-fonce);
+    font-size: 19px;
+    margin: 1px 0 8px;
+}
+
+.footer-card-content p {
+    color: #52675a;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.footer-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 14px;
+    padding: 9px 17px;
+    color: white;
+    background: var(--vert-footer);
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.footer-action:hover {
+    background: #0b6848;
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 1150px);
+    margin: auto;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #f4fff3;
+    font-family: 'Dancing Script', cursive;
+    font-size: 34px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.footer-brand i {
+    color: #b6e58e;
+    font-size: 27px;
+}
+
+.copyright {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 12px;
+    text-align: center;
+}
+
+.footer-top-link {
+    color: #e5f5df;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.footer-top-link:hover {
+    text-decoration: underline;
+}
+
+
 /* =====================================
-   10. RESPONSIVE
+   13. RESPONSIVE TABLETTE
 ===================================== */
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
+
     .site-header {
-        height: 85px;
+        height: 90px;
     }
 
     .logo {
-        font-size: 26px;
+        font-size: 25px;
     }
 
     .nav-links {
-        gap: 20px;
+        gap: 19px;
     }
 
     .nav-links a {
-        font-size: 15px;
+        font-size: 14px;
+    }
+
+    .conteneur {
+        width: 92%;
     }
 }
 
+
+/* =====================================
+   14. RESPONSIVE MOBILE
+===================================== */
+
 @media (max-width: 768px) {
+
     .site-header {
+        height: 80px;
         padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 23px;
+        gap: 10px;
+    }
+
+    .logo-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
     }
 
     .menu-toggle {
@@ -420,9 +748,9 @@ body::after {
     .nav-links {
         display: none;
         position: absolute;
-        top: 85px;
+        top: 80px;
         right: 5%;
-        width: 250px;
+        width: 260px;
         padding: 22px;
         background: white;
         border-radius: 15px;
@@ -436,13 +764,22 @@ body::after {
         display: flex;
     }
 
+    .nav-links a {
+        font-size: 14px;
+    }
+
     .conteneur {
         width: 92%;
-        margin-top: 25px;
+        margin-top: 30px;
+        margin-bottom: 50px;
+    }
+
+    .introduction {
+        margin-bottom: 30px;
     }
 
     .introduction h1 {
-        font-size: 27px;
+        font-size: 28px;
     }
 
     .introduction p {
@@ -450,7 +787,7 @@ body::after {
     }
 
     .carte-resultat {
-        padding: 22px 17px;
+        padding: 24px 18px;
         border-radius: 18px;
     }
 
@@ -475,13 +812,78 @@ body::after {
     .legende-domaines {
         grid-template-columns: 1fr;
     }
+
+    #formations {
+        grid-template-columns: 1fr;
+    }
+
+    /* Footer mobile */
+    .footer-cartes {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    .footer-card {
+        min-height: 150px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-brand {
+        font-size: 31px;
+    }
 }
+
+
+/* =====================================
+   15. PETITS ÉCRANS
+===================================== */
+
+@media (max-width: 380px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .camembert {
+        width: 220px;
+        height: 220px;
+    }
+
+    .centre-camembert {
+        width: 112px;
+        height: 112px;
+    }
+
+    .centre-camembert strong {
+        font-size: 24px;
+    }
+
+    .introduction h1 {
+        font-size: 24px;
+    }
+
+    .titre-carte h2 {
+        font-size: 16px;
+    }
+}
+
+
+/* =====================================
+   16. ACCESSIBILITÉ
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-    body::before,
-    body::after {
-        animation: none;
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
-  

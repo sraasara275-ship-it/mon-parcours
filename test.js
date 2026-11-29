@@ -13,6 +13,10 @@ if (menuToggle && navLinks) {
         const menuOuvert = navLinks.classList.toggle("is-open");
 
         menuToggle.setAttribute("aria-expanded", menuOuvert);
+        menuToggle.setAttribute(
+            "aria-label",
+            menuOuvert ? "Fermer le menu" : "Ouvrir le menu"
+        );
 
     });
 
@@ -23,6 +27,7 @@ if (menuToggle && navLinks) {
             navLinks.classList.remove("is-open");
 
             menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Ouvrir le menu");
 
         });
 

@@ -1,16 +1,17 @@
-
 /* =====================================
    1. VARIABLES ET RESET
 ===================================== */
 
 :root {
-    --vert-fonce: #286b43;
+    --vert-fonce: #145b3b;
+    --vert-footer: #064b35;
     --vert-principal: #3d9960;
-    --vert-clair: #a8d5b5;
+    --vert-clair: #dff0df;
     --blanc: #ffffff;
     --texte: #294235;
     --texte-doux: #718276;
-    --ombre: 0 10px 35px rgba(40, 90, 55, 0.09);
+    --bordure: #dce9dc;
+    --ombre: 0 12px 32px rgba(20, 75, 45, 0.13);
 }
 
 * {
@@ -46,11 +47,11 @@ body::before {
     pointer-events: none;
 
     background:
-        radial-gradient(ellipse at 15% 30%, rgba(153,205,145,0.65), transparent 38%),
-        radial-gradient(ellipse at 80% 25%, rgba(190,226,180,0.8), transparent 40%),
-        radial-gradient(ellipse at 55% 80%, rgba(91,158,104,0.38), transparent 42%),
-        radial-gradient(ellipse at 10% 85%, rgba(255,255,255,0.95), transparent 38%),
-        radial-gradient(ellipse at 95% 75%, rgba(174,215,158,0.55), transparent 40%);
+        radial-gradient(ellipse at 15% 30%, rgba(153, 205, 145, 0.65), transparent 38%),
+        radial-gradient(ellipse at 80% 25%, rgba(190, 226, 180, 0.8), transparent 40%),
+        radial-gradient(ellipse at 55% 80%, rgba(91, 158, 104, 0.38), transparent 42%),
+        radial-gradient(ellipse at 10% 85%, rgba(255, 255, 255, 0.95), transparent 38%),
+        radial-gradient(ellipse at 95% 75%, rgba(174, 215, 158, 0.55), transparent 40%);
 
     filter: blur(25px);
     background-size: 160% 160%;
@@ -64,15 +65,13 @@ body::after {
     z-index: -1;
     pointer-events: none;
 
-    background: repeating-linear-gradient(
-        165deg,
-        transparent 0px,
-        transparent 100px,
-        rgba(255,255,255,0.38) 103px,
-        rgba(90,145,85,0.13) 108px,
-        transparent 115px,
-        transparent 175px
-    );
+    background: repeating-linear-gradient(165deg,
+            transparent 0px,
+            transparent 100px,
+            rgba(255, 255, 255, 0.38) 103px,
+            rgba(90, 145, 85, 0.13) 108px,
+            transparent 115px,
+            transparent 175px);
 
     opacity: 0.75;
     animation: vaguesMouvement 10s ease-in-out infinite alternate;
@@ -107,51 +106,60 @@ body::after {
 
 
 /* =====================================
-   3. NAVIGATION
+   3. NAVIGATION UNIFIÉE
 ===================================== */
 
 .site-header {
     width: 100%;
-    padding: 20px 7%;
-    position:sticky;
-    z-index: 10;
-    
-    background-color: rgba(255,255,255,0.9);
-
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.91);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 3px 18px rgba(0, 0, 0, 0.07);
 }
 
 .navbar {
-    max-width: 1200px;
+    max-width: 1250px;
+    min-height: 76px;
     margin: auto;
+    padding: 12px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 24px;
 }
 
 .logo {
-    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     color: var(--vert-fonce);
-    font-size: 25px;
-    font-weight: 800;
+    font-size: 23px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 .logo i {
-    margin-right: 7px;
+    font-size: 25px;
+    margin-right: 0;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 30px;
+    justify-content: flex-end;
+    gap: 22px;
     list-style: none;
 }
 
 .nav-links a {
+    color: #354638;
     text-decoration: none;
-    color: var(--vert-fonce);
     font-size: 14px;
-    font-weight: 600;
-    transition: 0.3s;
+    font-weight: 500;
+    transition: color 0.25s ease;
 }
 
 .nav-links a:hover,
@@ -193,6 +201,12 @@ body::after {
     margin: 14px 0;
 }
 
+.introduction h2 {
+    color: var(--vert-fonce);
+    font-size: clamp(20px, 3vw, 27px);
+    line-height: 1.7;
+}
+
 .introduction p {
     color: var(--texte-doux);
     max-width: 650px;
@@ -214,8 +228,8 @@ body::after {
 
 .step {
     position: relative;
-    background: rgba(255,255,255,0.93);
-    border: 1px solid rgba(255,255,255,0.85);
+    background: rgba(255, 255, 255, 0.93);
+    border: 1px solid rgba(255, 255, 255, 0.85);
     border-radius: 20px;
     padding: 28px 30px 28px 90px;
     box-shadow: var(--ombre);
@@ -225,7 +239,7 @@ body::after {
 
 .step:hover {
     transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(40,90,55,0.14);
+    box-shadow: 0 15px 35px rgba(40, 90, 55, 0.14);
 }
 
 .num {
@@ -269,14 +283,14 @@ body::after {
 
 .message-final {
     text-align: center;
-    background: rgba(255,255,255,0.92);
+    background: rgba(255, 255, 255, 0.92);
     border-radius: 22px;
     padding: 40px 25px;
     margin-top: 40px;
     box-shadow: var(--ombre);
 }
 
-.message-final > i {
+.message-final>i {
     font-size: 38px;
     color: var(--vert-principal);
     margin-bottom: 15px;
@@ -306,41 +320,202 @@ body::after {
     border-radius: 30px;
     font-size: 14px;
     font-weight: 600;
-    box-shadow: 0 7px 20px rgba(40,107,67,0.2);
+    box-shadow: 0 7px 20px rgba(40, 107, 67, 0.2);
     transition: 0.3s;
 }
 
 .bouton:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(40,107,67,0.3);
+    box-shadow: 0 10px 25px rgba(40, 107, 67, 0.3);
 }
 
 
 /* =====================================
-   7. FOOTER
+   7. FOOTER IDENTIQUE À INDEX.HTML
 ===================================== */
 
-.footer {
-    text-align: center;
-    padding: 22px;
+.site-footer {
+    position: relative;
+    margin-top: 12px;
+    padding: 48px 22px 22px;
+    color: white;
+    background: var(--vert-footer);
+    overflow: hidden;
+}
+
+.site-footer::before {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 260px;
+    top: -175px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(112, 190, 120, 0.18);
+    filter: blur(55px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.footer-cartes {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 920px);
+    margin: 0 auto 38px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.footer-card {
+    min-height: 175px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 25px;
+    color: var(--texte);
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.13);
+}
+
+.footer-card-icon {
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: var(--vert-footer);
+    border-radius: 50%;
+    font-size: 23px;
+}
+
+.footer-card-content h2 {
     color: var(--vert-fonce);
+    font-size: 19px;
+    margin: 1px 0 8px;
+}
+
+.footer-card-content p {
+    color: #52675a;
+    font-size: 13px;
+    line-height: 1.75;
+}
+
+.footer-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 14px;
+    padding: 9px 17px;
+    color: white;
+    background: var(--vert-footer);
+    border-radius: 25px;
+    text-decoration: none;
     font-size: 12px;
-    background: rgba(255,255,255,0.55);
+    font-weight: 600;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.footer-action:hover {
+    background: #0b6848;
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 1150px);
+    margin: auto;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #f4fff3;
+    font-family: 'Dancing Script', cursive;
+    font-size: 34px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.footer-brand i {
+    color: #b6e58e;
+    font-size: 27px;
+}
+
+.copyright {
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 12px;
+    text-align: center;
+}
+
+.footer-top-link {
+    color: #e5f5df;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.footer-top-link:hover {
+    text-decoration: underline;
 }
 
 
 /* =====================================
-   8. RESPONSIVE
+   8. RESPONSIVE TABLETTE
+===================================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        padding: 12px 22px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .footer-cartes {
+        gap: 18px;
+    }
+}
+
+
+/* =====================================
+   9. RESPONSIVE MOBILE
 ===================================== */
 
 @media (max-width: 768px) {
 
     .site-header {
-        padding: 17px 5%;
+        padding: 0;
+    }
+
+    .navbar {
+        min-height: 70px;
+        padding: 12px 5%;
     }
 
     .logo {
         font-size: 21px;
+    }
+
+    .logo i {
+        font-size: 23px;
     }
 
     .menu-toggle {
@@ -359,15 +534,16 @@ body::after {
         position: absolute;
         top: 65px;
         right: 5%;
-        width: 230px;
-        padding: 20px;
+        width: 245px;
+        padding: 22px;
         background: white;
         border-radius: 15px;
-        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
         gap: 20px;
     }
 
-    .nav-links.is-open {
+    .nav-links.is-open,
+    .nav-links.ouvert {
         display: flex;
     }
 
@@ -378,6 +554,10 @@ body::after {
 
     .introduction {
         padding: 25px 10px;
+    }
+
+    .introduction h2 {
+        font-size: 20px;
     }
 
     .step {
@@ -407,14 +587,50 @@ body::after {
         width: 100%;
         justify-content: center;
     }
+
+    .footer-cartes {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    .footer-card {
+        min-height: 150px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-brand {
+        font-size: 31px;
+    }
 }
 
 
 /* =====================================
-   9. ACCESSIBILITÉ
+   10. PETITS ÉCRANS
+===================================== */
+
+@media (max-width: 400px) {
+
+    .step {
+        padding: 75px 18px 22px;
+    }
+
+    .num {
+        top: 17px;
+        left: 18px;
+    }
+}
+
+
+/* =====================================
+   11. ACCESSIBILITÉ
 ===================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
     body::before,
     body::after {
         animation: none;

@@ -4,31 +4,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#064b35">
+    <title>Accueil - Mon Parcours</title>
 
-    <title>Accueil - MonParcours</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* =====================================
-           1. VARIABLES ET RESET
-        ===================================== */
-
         :root {
-            --vert-fonce: #286b43;
+            --vert-fonce: #145b3b;
+            --vert-footer: #064b35;
             --vert-principal: #3d9960;
-            --vert-clair: #a8d5b5;
-            --blanc: #ffffff;
+            --vert-clair: #dff0df;
             --texte: #294235;
             --texte-doux: #718276;
+            --blanc: #ffffff;
+            --ombre: 0 12px 32px rgba(20, 75, 45, 0.13);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -38,213 +43,148 @@
             position: relative;
             isolation: isolate;
             overflow-x: hidden;
-            background: #f4faf4;
+            background: #e9f5e8;
         }
 
-        /* =====================================
-           2. FOND ANIMÉ GREEN AURORA
-        ===================================== */
 
         body::before {
             content: "";
             position: fixed;
-            inset: -30%;
+            inset: -2%;
             z-index: -2;
             pointer-events: none;
-
-            background:
-                radial-gradient(ellipse at 15% 30%, rgba(153,205,145,0.65), transparent 38%),
-                radial-gradient(ellipse at 80% 25%, rgba(190,226,180,0.8), transparent 40%),
-                radial-gradient(ellipse at 55% 80%, rgba(91,158,104,0.38), transparent 42%),
-                radial-gradient(ellipse at 10% 85%, rgba(255,255,255,0.95), transparent 38%),
-                radial-gradient(ellipse at 95% 75%, rgba(174,215,158,0.55), transparent 40%);
-
-            filter: blur(25px);
-            background-size: 160% 160%;
-            animation: auroraMouvement 12s ease-in-out infinite alternate;
+            background-image: url("fond-mon-parcours.png");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            transform: scale(1.02);
+            animation: fondRespire 32s ease-in-out infinite alternate;
+            will-change: transform;
         }
 
         body::after {
             content: "";
             position: fixed;
-            inset: -10%;
+            inset: 0;
             z-index: -1;
             pointer-events: none;
-
-            background: repeating-linear-gradient(
-                165deg,
-                transparent 0px,
-                transparent 100px,
-                rgba(255,255,255,0.38) 103px,
-                rgba(90,145,85,0.13) 108px,
-                transparent 115px,
-                transparent 175px
-            );
-
-            opacity: 0.75;
-            animation: vaguesMouvement 10s ease-in-out infinite alternate;
+            background: linear-gradient(180deg, rgba(245, 252, 242, 0.18), rgba(238, 249, 235, 0.34));
         }
 
-        @keyframes auroraMouvement {
-            0% {
-                background-position: 0% 20%;
-                transform: translate(-2%, -1%) scale(1);
+        @keyframes fondRespire {
+            from {
+                transform: scale(1.02) translate3d(0, 0, 0);
             }
 
-            50% {
-                background-position: 100% 60%;
-                transform: translate(3%, 2%) scale(1.08);
-            }
-
-            100% {
-                background-position: 20% 100%;
-                transform: translate(-1%, 3%) scale(1.04);
+            to {
+                transform: scale(1.075) translate3d(-0.5%, -0.4%, 0);
             }
         }
 
-        @keyframes vaguesMouvement {
-            0% {
-                transform: translateX(-4%) translateY(-2%) rotate(-3deg);
-            }
-
-            100% {
-                transform: translateX(4%) translateY(3%) rotate(3deg);
-            }
+    
+        .site-header {
+            width: 100%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.91);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 3px 18px rgba(0, 0, 0, 0.07);
         }
 
-       /* =====================================
-   2. BARRE DE NAVIGATION
-===================================== */
+        .navbar {
+            max-width: 1250px;
+            min-height: 76px;
+            margin: auto;
+            padding: 12px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
 
-.site-header {
-    width: 100%;
-    background: rgba(255, 255, 255, 0.92);
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--vert-fonce);
+            font-size: 23px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
 
-.navbar {
-    max-width: 1150px;
-    min-height: 75px;
-    margin: auto;
-    padding: 12px 25px;
+        .logo i {
+            font-size: 25px;
+        }
 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-}
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 22px;
+            list-style: none;
+        }
 
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--vert-fonce);
-    font-size: 23px;
-    font-weight: 700;
-    text-decoration: none;
-}
+        .nav-links a {
+            color: #354638;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
 
-.logo i {
-    font-size: 25px;
-}
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--vert-principal);
+        }
 
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    list-style: none;
-}
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: transparent;
+            color: var(--vert-fonce);
+            font-size: 25px;
+            cursor: pointer;
+            padding: 7px;
+        }
 
-.nav-links a {
-    color: #354638;
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 500;
-    transition: color 0.3s ease;
-}
-
-.nav-links a:hover {
-    color: var(--vert);
-}
-
-.menu-toggle {
-    display: none;
-}
-
-/* =====================================
-   3. CONTENU PRINCIPAL
-===================================== */
-
-.conteneur {
-    width: min(100% - 40px, 1000px);
-    margin: 45px auto 70px;
-}
-
-.introduction {
-    text-align: center;
-    margin-bottom: 35px;
-    padding: 35px 25px;
-
-    background: rgba(255, 255, 255, 0.82);
-    border-radius: 20px;
-    box-shadow: var(--ombre);
-}
-
-.introduction h1 {
-    color: var(--vert-fonce);
-    font-size: clamp(30px, 4vw, 42px);
-    margin-bottom: 12px;
-}
-
-.introduction p {
-    max-width: 750px;
-    margin: 8px auto;
-    line-height: 1.8;
-    font-size: 16px;
-}
-
-.note {
-    color: #647568;
-}
-
-
-        /* =====================================
-           4. INTRODUCTION
-        ===================================== */
-
+    
         .introduction {
+            width: min(92%, 1000px);
+            margin: 55px auto 32px;
+            padding: 30px 25px;
             text-align: center;
-            max-width: 950px;
-            margin: 65px auto 35px;
-            padding: 0 20px;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 22px;
+            box-shadow: var(--ombre);
+            backdrop-filter: blur(7px);
         }
 
         .introduction .petit-titre {
             color: var(--vert-principal);
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
             letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
         .introduction h1 {
             color: var(--vert-fonce);
-            font-size: 36px;
-            margin: 15px 0;
+            font-size: clamp(26px, 4vw, 39px);
             line-height: 1.4;
+            margin: 8px 0 10px;
         }
 
         .introduction p {
-            color: var(--texte-doux);
+            max-width: 760px;
+            margin: auto;
+            color: #526b5a;
             font-size: 15px;
-            line-height: 1.9;
+            line-height: 1.85;
         }
 
-        /* =====================================
-           5. SECTION PRINCIPALE
-        ===================================== */
 
         .hero {
             position: relative;
@@ -253,7 +193,7 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 35px 20px 70px;
+            padding: 25px 25px 75px;
         }
 
         .hero-cartes {
@@ -263,14 +203,10 @@
             z-index: 1;
         }
 
-        /* =====================================
-           6. CARTES ANIMÉES
-        ===================================== */
-
         .cartes {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 28px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 25px;
         }
 
         .carte {
@@ -283,7 +219,7 @@
             position: relative;
             width: 100%;
             height: 100%;
-            transition: transform 0.7s;
+            transition: transform 0.7s ease;
             transform-style: preserve-3d;
         }
 
@@ -296,65 +232,61 @@
             position: absolute;
             inset: 0;
             backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
             border-radius: 20px;
-            padding: 25px;
-
+            padding: 23px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             text-align: center;
-
-            box-shadow: 0 10px 30px rgba(40,90,55,0.10);
+            box-shadow: 0 10px 30px rgba(40, 90, 55, 0.14);
         }
 
         .recto {
-            background: rgba(255,255,255,0.95);
-            border: 1px solid rgba(255,255,255,0.9);
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.95);
             border-top: 5px solid var(--vert-principal);
         }
 
         .recto .icone {
-            font-size: 48px;
-            margin-bottom: 18px;
+            font-size: 46px;
+            margin-bottom: 17px;
         }
 
         .recto h3 {
             color: var(--vert-fonce);
-            font-size: 19px;
+            font-size: 18px;
         }
 
         .recto p {
             color: var(--texte-doux);
-            font-size: 14px;
+            font-size: 13px;
+            margin-top: 5px;
         }
 
         .verso {
-            background: linear-gradient(135deg, #286b43, #4ca76a);
+            background: linear-gradient(135deg, #145b3b, #4ca76a);
             color: white;
             transform: rotateY(180deg);
         }
 
         .verso h3 {
-            font-size: 17px;
-            line-height: 1.7;
-        }
-
-        .verso p {
-            margin: 12px 0 18px;
-            line-height: 1.7;
-            font-size: 14px;
+            font-size: 16px;
+            line-height: 1.75;
         }
 
         .verso a {
+            display: inline-block;
+            margin-top: 20px;
             background: white;
             color: var(--vert-fonce);
-            padding: 11px 24px;
+            padding: 11px 23px;
             border-radius: 25px;
             text-decoration: none;
             font-size: 14px;
             font-weight: 700;
-            transition: 0.3s;
+            transition: 0.25s ease;
         }
 
         .verso a:hover {
@@ -362,71 +294,200 @@
             transform: translateY(-2px);
         }
 
-        /* =====================================
-           7. FOOTER
-        ===================================== */
+    
+        .site-footer {
+            position: relative;
+            margin-top: 12px;
+            padding: 48px 22px 22px;
+            color: white;
+            background: var(--vert-footer);
+            overflow: hidden;
+        }
 
-        footer {
-            background: rgba(255,255,255,0.9);
+        .site-footer::before {
+            content: "";
+            position: absolute;
+            width: 430px;
+            height: 260px;
+            top: -175px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(112, 190, 120, 0.18);
+            filter: blur(55px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .footer-cartes {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 920px);
+            margin: 0 auto 38px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .footer-card {
+            min-height: 175px;
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            padding: 25px;
+            color: var(--texte);
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.13);
+        }
+
+        .footer-card-icon {
+            flex: 0 0 54px;
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            color: white;
+            background: var(--vert-footer);
+            border-radius: 50%;
+            font-size: 23px;
+        }
+
+        .footer-card-content h2 {
             color: var(--vert-fonce);
-            text-align: center;
-            padding: 22px;
+            font-size: 19px;
+            margin: 1px 0 8px;
+        }
+
+        .footer-card-content p {
+            color: #52675a;
             font-size: 13px;
-            border-top: 1px solid rgba(40,107,67,0.08);
+            line-height: 1.75;
         }
 
-        /* =====================================
-           8. RESPONSIVE
-        ===================================== */
+        .footer-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 14px;
+            padding: 9px 17px;
+            color: white;
+            background: var(--vert-footer);
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
 
-        @media (max-width: 900px) {
-            header {
-                height: 85px;
+        .footer-action:hover {
+            background: #0b6848;
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 1150px);
+            margin: auto;
+            padding-top: 22px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .footer-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: #f4fff3;
+            font-family: 'Dancing Script', cursive;
+            font-size: 34px;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .footer-brand i {
+            color: #b6e58e;
+            font-size: 27px;
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .footer-top-link {
+            color: #e5f5df;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .footer-top-link:hover {
+            text-decoration: underline;
+        }
+
+    
+        @media (max-width: 1000px) {
+            .navbar {
+                padding-inline: 20px;
             }
 
-            .logo {
-                font-size: 26px;
+            .nav-links {
+                gap: 14px;
             }
 
-            nav {
-                gap: 20px;
+            .nav-links a {
+                font-size: 12px;
             }
 
-            nav a {
-                font-size: 14px;
+            .cartes {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                max-width: 760px;
+                margin: auto;
             }
         }
 
-        @media (max-width: 650px) {
-            header {
-                height: auto;
-                min-height: 85px;
-                padding: 15px 5%;
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            .logo {
-                font-size: 25px;
-            }
-
-            nav {
-                width: 100%;
-                justify-content: center;
+        @media (max-width: 700px) {
+            .navbar {
+                min-height: 68px;
                 flex-wrap: wrap;
-                gap: 12px 20px;
             }
 
-            nav a {
-                font-size: 13px;
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 5px 0 10px;
+            }
+
+            .nav-links.ouvert {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 10px 5px;
+                font-size: 14px;
             }
 
             .introduction {
-                margin-top: 40px;
-            }
-
-            .introduction h1 {
-                font-size: 26px;
+                margin-top: 30px;
+                padding: 24px 18px;
             }
 
             .introduction p {
@@ -434,196 +495,201 @@
             }
 
             .hero {
-                padding: 20px 18px 50px;
+                padding: 15px 18px 45px;
             }
 
             .cartes {
                 grid-template-columns: 1fr;
-                gap: 20px;
+                gap: 19px;
+                max-width: 390px;
             }
 
             .carte {
                 height: 260px;
             }
+
+            .footer-cartes {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+            }
+
+            .footer-card {
+                min-height: 150px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-brand {
+                font-size: 31px;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            body::before,
-            body::after {
-                animation: none;
-            }
 
-            .carte-inner {
-                transition: none;
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation: none !important;
+                transition-duration: 0.01ms !important;
             }
         }
     </style>
 </head>
 
-<body>
-    <!-- NAVIGATION -->
+<body id="haut">
+
     <header class="site-header">
-
-        <nav class="navbar">
-
+        <nav class="navbar" aria-label="Navigation principale">
             <a href="index.html" class="logo">
-                <i class="fa-solid fa-compass"></i>
-                Mon Parcour
+                <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                Mon Parcours
             </a>
 
-            <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
-                <i class="fa-solid fa-bars"></i>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"
+                aria-controls="navLinks">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
             </button>
 
             <ul class="nav-links" id="navLinks">
-
-                <li><a href="index.html">Accueil</a></li>
-
-                <li><a href="test.html">Test d'Orientation</a></li>
-
-                <li><a href="filieres.html">Filières et Écoles</a></li>
-
-                <li><a href="conseils.html" class="active">Conseils</a></li>
-
+                <li><a href="index.html" class="active" aria-current="page">Accueil</a></li>
+                <li><a href="test.html">Test d'orientation</a></li>
+                <li><a href="filieres.html">Filières et établissements</a></li>
+                <li><a href="consiel.html">Conseils</a></li>
             </ul>
-
         </nav>
-
     </header>
 
-    <!-- INTRODUCTION -->
-    <section class="introduction">
 
-        
+    <main>
+        <section class="introduction">
+            <span class="petit-titre">Ton avenir commence ici</span>
+            <h1>Bienvenue sur Mon Parcours</h1>
+            <p>Le site qui t'aide à choisir ton orientation après le bac avec confiance.</p>
+        </section>
 
-        <h2>
-            Bienvenue sur MonParcours  Le site qui t'aide à choisir ton orientation après le bac
-            avec confiance 
-        </h2>
-
-      
-    </section>
-
-    <!-- CARTES PRINCIPALES -->
-    <section class="hero">
-
-        <div class="hero-cartes">
-
-            <div class="cartes">
-
-                <div class="carte">
-                    <div class="carte-inner">
-
-                        <div class="face recto">
-                            <div class="icone">🧭</div>
-                            <h3>Test d'orientation</h3>
-                            <p>Découvre ton profil et tes préférences</p>
+    
+        <section class="hero" aria-label="Découvrir les services de Mon Parcours">
+            <div class="hero-cartes">
+                <div class="cartes">
+                    <div class="carte">
+                        <div class="carte-inner">
+                            <div class="face recto">
+                                <div class="icone">🧭</div>
+                                <h3>Test d'orientation</h3>
+                                <p>Découvre ton profil et tes préférences</p>
+                            </div>
+                            <div class="face verso">
+                                <h3>Découvre les domaines qui correspondent le mieux à tes intérêts, à tes compétences
+                                    et à tes préférences.</h3>
+                                <a href="test.html">Commencer</a>
+                            </div>
                         </div>
+                    </div>
 
-                        <div class="face verso">
-                            <h3>
-                                Découvre les domaines qui correspondent
-                                le mieux à tes intérêts, à tes compétences
-                                et à tes préférences.
-                            </h3>
-
-                            <a href="test.html">Commencer</a>
+                    <div class="carte">
+                        <div class="carte-inner">
+                            <div class="face recto">
+                                <div class="icone">🎓</div>
+                                <h3>Filières</h3>
+                                <p>Choisis la filière qui te correspond</p>
+                            </div>
+                            <div class="face verso">
+                                <h3>Découvre les filières qui correspondent à tes intérêts.</h3>
+                                <a href="filieres.html">Découvrir</a>
+                            </div>
                         </div>
+                    </div>
 
+                    <div class="carte">
+                        <div class="carte-inner">
+                            <div class="face recto">
+                                <div class="icone">🏫</div>
+                                <h3>Universités et écoles</h3>
+                                <p>Prépare la suite de tes études</p>
+                            </div>
+                            <div class="face verso">
+                                <h3>Découvre les écoles et universités pour poursuivre tes études.</h3>
+                                <a href="etablissements.html">Voir la liste</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="carte">
+                        <div class="carte-inner">
+                            <div class="face recto">
+                                <div class="icone">💡</div>
+                                <h3>Conseils</h3>
+                                <p>Prépare ton avenir avec confiance</p>
+                            </div>
+                            <div class="face verso">
+                                <h3>Profite des expériences et des conseils d'anciens étudiants sur la vie après le
+                                    baccalauréat.</h3>
+                                <a href="consiel.html">Lire</a>
+                            </div>
+                        </div>
                     </div>
                 </div>
-
-                <div class="carte">
-                    <div class="carte-inner">
-
-                        <div class="face recto">
-                            <div class="icone">🎓</div>
-                            <h3>Filières</h3>
-                            <p>choisir votre filiere</p>
-                        </div>
-
-                        <div class="face verso">
-                            <h3>
-                                Découvre les filières qui correspondent
-                                à tes intérêts.
-                            </h3>
-
-                            <a href="filieres.html">Découvrir</a>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="carte">
-                    <div class="carte-inner">
-
-                        <div class="face recto">
-                            <div class="icone">🏫</div>
-                            <h3>Universités et écoles</h3>
-                            <p>Prépare la suite de tes études</p>
-                        </div>
-
-                        <div class="face verso">
-                            <h3>
-                                Découvre les écoles et universités
-                                pour poursuivre tes études.
-                            </h3>
-
-                            <a href="filieres.html">Voir la liste</a>
-                        </div>
-
-                    </div>
-                </div>
-
-                <div class="carte">
-                    <div class="carte-inner">
-
-                        <div class="face recto">
-                            <div class="icone">💡</div>
-                            <h3>Conseils</h3>
-                            <p>Prépare ton avenir avec confiance</p>
-                        </div>
-
-                        <div class="face verso">
-                            <h3>
-                                Profite des expériences et des conseils
-                                d'anciens étudiants sur la vie après
-                                le baccalauréat.
-                            </h3>
-
-                            <a href="consiel.html">Lire</a>
-                        </div>
-
-                    </div>
-                </div>
-
             </div>
+        </section>
+    </main>
 
+
+    <footer class="site-footer">
+        <div class="footer-cartes">
+            <section class="footer-card" id="apropos">
+                <div class="footer-card-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></div>
+                <div class="footer-card-content">
+                    <h2>À propos de nous</h2>
+                    <p>Mon Parcours est un projet conçu pour accompagner les élèves dans leur orientation et les aider à
+                        découvrir les possibilités après le baccalauréat.</p>
+                </div>
+            </section>
+
+            <section class="footer-card" id="contact">
+                <div class="footer-card-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></div>
+                <div class="footer-card-content">
+                    <h2>Contact</h2>
+                    <p>Une question ou une remarque ? Notre équipe sera ravie de te lire.</p>
+                    <a class="footer-action" href="mailto:monparcours.contact@gmail.com">
+                        Envoyer un message <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </section>
         </div>
 
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        © 2026 MonParcours – Tous droits réservés
+        <div class="footer-bottom">
+            <a href="index.html" class="footer-brand"><i class="fa-solid fa-leaf" aria-hidden="true"></i>Mon
+                Parcours</a>
+            <p class="copyright">© 2026 Mon Parcours – Tous droits réservés</p>
+            <a class="footer-top-link" href="#haut">Retour en haut ↑</a>
+        </div>
     </footer>
 
-    <!-- ANIMATION DES CARTES SUR MOBILE -->
     <script>
-        document.querySelectorAll('.carte').forEach(function(carte) {
-
-            carte.addEventListener('click', function(event) {
-
-                if (event.target.closest('a')) {
-                    return;
-                }
-
+        document.querySelectorAll('.carte').forEach(function (carte) {
+            carte.addEventListener('click', function (event) {
+                if (event.target.closest('a')) return;
                 carte.classList.toggle('retournee');
-
             });
+        });
 
+    
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', function () {
+            const ouvert = navLinks.classList.toggle('ouvert');
+            menuToggle.setAttribute('aria-expanded', ouvert ? 'true' : 'false');
+            menuToggle.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
+            menuToggle.innerHTML = ouvert
+                ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+                : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
         });
     </script>
-
 </body>
+
 </html>

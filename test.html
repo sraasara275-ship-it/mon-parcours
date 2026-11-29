@@ -4,53 +4,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#064b35">
 
-    <title>Test d'orientation - MonParcours</title>
+    <title>Test d'orientation - Mon Parcours</title>
 
     <link rel="stylesheet" href="test.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
-<body>
+<body id="haut">
 
     <header class="site-header">
-
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Navigation principale">
 
             <a href="index.html" class="logo">
-                <i class="fa-solid fa-compass"></i>
-                <span>MonParcours</span>
+                <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                Mon Parcours
             </a>
 
             <button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false"
                 aria-controls="navLinks">
-
                 <span></span>
                 <span></span>
                 <span></span>
-
             </button>
 
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">Accueil</a></li>
-                <li><a href="test.html">Test d'orientation</a></li>
-                <li><a href="filieres.html">Filières et écoles</a></li>
-                <li><a href="#">Conseils</a></li>
+                <li><a href="test.html" class="active" aria-current="page">Test d'orientation</a></li>
+                <li><a href="filieres.html">Filières et établissements</a></li>
+                <li><a href="consiel.html">Conseils</a></li>
             </ul>
 
         </nav>
-
     </header>
-
 
     <main class="conteneur">
 
         <section class="introduction">
-
+            <span class="petit-titre">Ton avenir commence ici</span>
             <h1>Test d'orientation</h1>
 
             <p>
@@ -62,7 +61,6 @@
                 Réponds simplement aux questions. Il n'y a pas de bonnes
                 ou de mauvaises réponses.
             </p>
-
         </section>
 
         <form id="testForm">
@@ -78,7 +76,6 @@
                 </p>
 
                 <div class="question-card">
-
                     <h3>1. Qu'est-ce que tu aimes faire pendant ton temps libre ?</h3>
 
                     <select class="reponse" name="q1" required>
@@ -88,11 +85,9 @@
                         <option value="lettres">Lire des livres et apprendre des langues</option>
                         <option value="commerce">Organiser des activités et lancer des projets</option>
                     </select>
-
                 </div>
 
                 <div class="question-card">
-
                     <h3>2. Quelle matière préfères-tu à l'école ?</h3>
 
                     <select class="reponse" name="q2" required>
@@ -103,11 +98,9 @@
                         <option value="commerce">L'économie et la gestion</option>
                         <option value="sante">Les sciences de la vie et du corps humain</option>
                     </select>
-
                 </div>
 
                 <div class="question-card">
-
                     <h3>3. Quel sujet aimerais-tu découvrir davantage ?</h3>
 
                     <select class="reponse" name="q3" required>
@@ -118,11 +111,9 @@
                         <option value="sante">La santé et le fonctionnement du corps humain</option>
                         <option value="education">L'éducation et les méthodes d'apprentissage</option>
                     </select>
-
                 </div>
 
                 <div class="question-card">
-
                     <h3>4. Quel type de projet aimerais-tu réaliser ?</h3>
 
                     <select class="reponse" name="q4" required>
@@ -133,11 +124,9 @@
                         <option value="lettres">Écrire une histoire ou un article</option>
                         <option value="education">Préparer une activité pour aider les élèves</option>
                     </select>
-
                 </div>
 
                 <div class="question-card">
-
                     <h3>5. Quel métier aimerais-tu mieux connaître ?</h3>
 
                     <select class="reponse" name="q5" required>
@@ -149,11 +138,9 @@
                         <option value="sciences_humaines">Avocat ou historien</option>
                         <option value="education">Enseignant</option>
                     </select>
-
                 </div>
 
             </section>
-
 
             <!-- PARTIE 2 : COMPÉTENCES -->
 
@@ -166,7 +153,6 @@
                 </p>
 
                 <div class="question-card">
-
                     <h3>6. Dans quoi es-tu le plus à l'aise ?</h3>
 
                     <select class="reponse" name="q6" required>
@@ -177,11 +163,9 @@
                         <option value="commerce">Organiser et prendre des initiatives</option>
                         <option value="sciences_humaines">Comprendre les situations et donner mon avis</option>
                     </select>
-
                 </div>
 
                 <div class="question-card">
-
                     <h3>7. Quand tu rencontres un problème, que fais-tu ?</h3>
 
                     <select class="reponse" name="q7" required>
@@ -192,11 +176,9 @@
                         <option value="sciences_humaines">J'analyse la situation et j'écoute les autres</option>
                         <option value="commerce">Je propose des idées et je prends des initiatives</option>
                     </select>
-
                 </div>
 
                 <div class="question-card">
-
                     <h3>8. Quelle qualité te décrit le mieux ?</h3>
 
                     <select class="reponse" name="q8" required>
@@ -207,11 +189,9 @@
                         <option value="lettres">Je suis créatif et j'aime communiquer</option>
                         <option value="informatique">Je suis logique et j'aime chercher des solutions</option>
                     </select>
-
                 </div>
 
                 <div class="question-card">
-
                     <h3>9. Quelle activité aimerais-tu améliorer ?</h3>
 
                     <select class="reponse" name="q9" required>
@@ -222,11 +202,9 @@
                         <option value="sante">Mieux comprendre la santé et le corps humain</option>
                         <option value="education">Apprendre à expliquer et à transmettre des connaissances</option>
                     </select>
-
                 </div>
 
                 <div class="question-card">
-
                     <h3>10. Dans un travail de groupe, quel rôle préfères-tu ?</h3>
 
                     <select class="reponse" name="q10" required>
@@ -238,11 +216,9 @@
                         <option value="sante">Écouter et aider les membres du groupe</option>
                         <option value="education">Expliquer les choses aux autres</option>
                     </select>
-
                 </div>
 
             </section>
-
 
             <!-- PARTIE 3 : PRÉFÉRENCES DE TRAVAIL -->
 
@@ -255,7 +231,6 @@
                 </p>
 
                 <div class="question-card">
-
                     <h3>11. Dans quel endroit aimerais-tu travailler plus tard ?</h3>
 
                     <select class="reponse" name="q11" required>
@@ -267,11 +242,9 @@
                         <option value="education">Dans une école ou un établissement d'enseignement</option>
                         <option value="lettres">Dans un centre culturel ou un média</option>
                     </select>
-
                 </div>
 
                 <div class="question-card">
-
                     <h3>12. Quel type de travail préfères-tu ?</h3>
 
                     <select class="reponse" name="q12" required>
@@ -283,11 +256,9 @@
                         <option value="commerce">Gérer des activités et des projets</option>
                         <option value="sciences_humaines">Étudier la société et les comportements</option>
                     </select>
-
                 </div>
 
                 <div class="question-card">
-
                     <h3>13. Comment préfères-tu apprendre ?</h3>
 
                     <select class="reponse" name="q13" required>
@@ -298,11 +269,9 @@
                         <option value="education">En expliquant les leçons et en aidant les autres</option>
                         <option value="sciences_humaines">En observant et en échangeant des idées</option>
                     </select>
-
                 </div>
 
                 <div class="question-card">
-
                     <h3>14. Quel objectif est le plus important pour toi ?</h3>
 
                     <select class="reponse" name="q14" required>
@@ -314,11 +283,9 @@
                         <option value="education">Transmettre mes connaissances</option>
                         <option value="sciences_humaines">Défendre les droits et aider la société</option>
                     </select>
-
                 </div>
 
                 <div class="question-card">
-
                     <h3>15. Si tu pouvais choisir une activité pour ton avenir, laquelle choisirais-tu ?</h3>
 
                     <select class="reponse" name="q15" required>
@@ -331,26 +298,78 @@
                         <option value="sciences_humaines">Travailler dans le droit ou les sciences humaines</option>
                         <option value="education">Enseigner et transmettre des connaissances</option>
                     </select>
-
                 </div>
 
             </section>
 
-
-            <div class="question-card">
+            <div class="question-card bouton-resultat">
                 <p class="note">
                     Prends ton temps et choisis la réponse qui te correspond le mieux.
                 </p>
 
                 <button type="submit">
                     Voir mes résultats
-                    <i class="fa-solid fa-arrow-right"></i>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </button>
             </div>
 
         </form>
 
     </main>
+
+    <!-- FOOTER IDENTIQUE À LA PAGE D'ACCUEIL -->
+
+    <footer class="site-footer">
+
+        <div class="footer-cartes">
+
+            <section class="footer-card" id="apropos">
+                <div class="footer-card-icon">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                </div>
+
+                <div class="footer-card-content">
+                    <h2>À propos de nous</h2>
+                    <p>
+                        Mon Parcours est un projet conçu pour accompagner les élèves dans leur orientation et les aider
+                        à
+                        découvrir les possibilités après le baccalauréat.
+                    </p>
+                </div>
+            </section>
+
+            <section class="footer-card" id="contact">
+                <div class="footer-card-icon">
+                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                </div>
+
+                <div class="footer-card-content">
+                    <h2>Contact</h2>
+                    <p>Une question ou une remarque ? Notre équipe sera ravie de te lire.</p>
+
+                    <a class="footer-action" href="mailto:monparcours.contact@gmail.com">
+                        Envoyer un message
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <a href="index.html" class="footer-brand">
+                <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                Mon Parcours
+            </a>
+
+            <p class="copyright">© 2026 Mon Parcours – Tous droits réservés</p>
+
+            <a class="footer-top-link" href="#haut">Retour en haut ↑</a>
+
+        </div>
+
+    </footer>
 
     <script src="test.js"></script>
 

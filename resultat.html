@@ -5,49 +5,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Mes résultats | MonParcours</title>
+    <title>Mes résultats | Mon Parcours</title>
 
     <link rel="stylesheet" href="resultat.css">
+<link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap"
         rel="stylesheet">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
-<body>
+<body id="haut">
 
-<header class="site-header">
-    <nav class="navbar">
+    <!-- NAVIGATION -->
+    <header class="site-header">
+        <nav class="navbar">
 
-        <a href="index.html" class="logo">
-            <span class="logo-icon">
-                <i class="fa-solid fa-compass"></i>
-            </span>
-            <span>MonParcours</span>
-        </a>
+            <a href="index.html" class="logo">
+                <span class="logo-icon">
+                    <i class="fa-solid fa-compass"></i>
+                </span>
+                <span>Mon Parcours</span>
+            </a>
 
-        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false"
-            aria-controls="navLinks">
-            <i class="fa-solid fa-bars"></i>
-        </button>
+            <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false"
+                aria-controls="navLinks">
 
-        <ul class="nav-links" id="navLinks">
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="test.html">Test d'orientation</a></li>
-            <li><a href="filieres.html">Filières et écoles</a></li>
-            <li><a href="conseils.html">Conseils</a></li>
-        </ul>
+                <i class="fa-solid fa-bars"></i>
+            </button>
 
-    </nav>
-</header>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="test.html">Test d'orientation</a></li>
+                <li><a href="filieres.html">Filières et établissements</a></li>
+                <li><a href="consiel.html">Conseils</a></li>
+            </ul>
+
+        </nav>
+    </header>
 
 
-
+    <!-- CONTENU PRINCIPAL -->
     <main class="conteneur">
 
         <section class="introduction">
-            <span class="petit-titre">VOTRE AVENIR COMMENCE ICI</span>
+            <span class="petit-titre">TON AVENIR COMMENCE ICI</span>
 
             <h1>Découvrez vos résultats</h1>
 
@@ -57,75 +65,188 @@
             </p>
         </section>
 
-        <!-- Graphique circulaire -->
-        <section class="carte-resultat graphique-section">
 
-            <h2>Répartition de vos domaines</h2>
+        <!-- MESSAGE SI AUCUN RÉSULTAT -->
+        <section id="messageVide" class="message-vide" hidden>
+            <i class="fa-solid fa-circle-info"></i>
 
-            <p class="description">
-                Découvrez la répartition de vos préférences en pourcentage.
+            <h2>Aucun résultat disponible</h2>
+
+            <p>
+                Vous devez d'abord répondre aux questions du test
+                pour découvrir votre profil d'orientation.
             </p>
 
-            <div class="graphique-conteneur">
+            <a href="test.html" class="bouton">
+                Faire le test d'orientation
+            </a>
+        </section>
 
-                <div id="graphiqueCamembert" class="camembert">
 
-                    <div class="centre-camembert">
-                        <strong>100%</strong>
-                        <span>VOS RÉPONSES</span>
+        <!-- RÉSULTATS -->
+        <div id="contenuResultats">
+
+            <!-- GRAPHIQUE CIRCULAIRE -->
+            <section class="carte-resultat graphique-section">
+
+                <h2>Répartition de vos domaines</h2>
+
+                <p class="description">
+                    Découvrez la répartition de vos préférences en pourcentage.
+                </p>
+
+                <div class="graphique-conteneur">
+
+                    <div id="graphiqueCamembert" class="camembert">
+
+                        <div class="centre-camembert">
+                            <strong>100%</strong>
+                            <span>VOS RÉPONSES</span>
+                        </div>
+
                     </div>
 
                 </div>
 
+                <div id="legendeDomaines" class="legende-domaines"></div>
+
+            </section>
+
+
+            <!-- PROFIL PERSONNEL -->
+            <section class="carte-resultat">
+
+                <div class="titre-carte">
+                    <span class="icone-carte">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </span>
+
+                    <h2>Votre profil personnel</h2>
+                </div>
+
+                <p id="profil">Chargement...</p>
+
+            </section>
+
+
+            <!-- DOMAINE RECOMMANDÉ -->
+            <section class="carte-resultat domaine-carte">
+
+                <div class="titre-carte">
+                    <span class="icone-carte">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </span>
+
+                    <h2>Votre domaine recommandé</h2>
+                </div>
+
+                <p id="domaine">Chargement...</p>
+
+            </section>
+
+
+            <!-- FORMATIONS -->
+            <section class="carte-resultat">
+
+                <div class="titre-carte">
+                    <span class="icone-carte">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </span>
+
+                    <h2>Formations à explorer</h2>
+                </div>
+
+                <div id="formations">Chargement...</div>
+
+            </section>
+
+
+            <p class="note">
+                Ces recommandations sont indicatives. Votre choix doit également
+                prendre en compte vos résultats scolaires et les conditions d'admission.
+            </p>
+
+
+            <div class="actions">
+                <a href="test.html" class="bouton">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    Refaire le test
+                </a>
             </div>
 
-            <div id="legendeDomaines" class="legende-domaines"></div>
-
-        </section>
-
-        <!-- Profil personnel -->
-        <section class="carte-resultat">
-
-            <h2>Votre profil personnel</h2>
-
-            <p id="profil">Chargement...</p>
-
-        </section>
-
-        <!-- Domaine recommandé -->
-        <section class="carte-resultat">
-
-            <h2>Votre domaine recommandé</h2>
-
-            <p id="domaine">Chargement...</p>
-
-        </section>
-
-        <!-- Formations -->
-        <section class="carte-resultat">
-
-            <h2>Formations à explorer</h2>
-
-            <div id="formations">Chargement...</div>
-
-        </section>
-
-        <p class="note">
-            Ces recommandations sont indicatives. Votre choix doit également
-            prendre en compte vos résultats scolaires et les conditions d'admission.
-        </p>
-
-        <div class="actions">
-            <a href="test.html" class="bouton">
-                <span>Refaire le test</span>
-            </a>
         </div>
 
     </main>
 
-    <footer class="footer">
-        <p>© 2026 MonParcours - Construisez votre avenir.</p>
+
+    <!-- FOOTER COMMUN -->
+    <footer class="site-footer">
+
+        <div class="footer-cartes">
+
+            <section class="footer-card" id="apropos">
+
+                <div class="footer-card-icon">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                </div>
+
+                <div class="footer-card-content">
+                    <h2>À propos de nous</h2>
+
+                    <p>
+                        Mon Parcours est un projet conçu pour accompagner
+                        les élèves dans leur orientation et les aider à
+                        découvrir les possibilités après le baccalauréat.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <section class="footer-card" id="contact">
+
+                <div class="footer-card-icon">
+                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                </div>
+
+                <div class="footer-card-content">
+                    <h2>Contact</h2>
+
+                    <p>
+                        Une question ou une remarque ?
+                        Notre équipe sera ravie de te lire.
+                    </p>
+
+                    <a class="footer-action" href="mailto:monparcours.contact@gmail.com">
+                        Envoyer un message
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <a href="index.html" class="footer-brand">
+                <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+                Mon Parcours
+            </a>
+
+            <p class="copyright">
+                © 2026 Mon Parcours – Tous droits réservés
+            </p>
+
+            <a class="footer-top-link" href="#haut">
+                Retour en haut ↑
+            </a>
+
+        </div>
+
     </footer>
+
 
     <script src="resultat.js"></script>
 
