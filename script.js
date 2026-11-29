@@ -70,7 +70,7 @@ const baseEtablissements = [
     {
         id: "bts",
         nom: "Brevet de Technicien Supérieur (BTS)",
-        image: "BTS.jpeg",
+        image: "bts.jpeg",
         description: "Le BTS est une formation publique à caractère professionnel, dispensée dans des établissements et lycées qui proposent des sections de techniciens supérieurs. Elle vise à préparer les étudiants à exercer un métier précis grâce à un enseignement technique, des travaux pratiques, des projets et des périodes de stage. La formation est conçue pour rapprocher les apprentissages des besoins des entreprises.",
         formations: "Les spécialités varient selon les établissements. Elles peuvent comprendre le Développement des systèmes d'information, l'Électrotechnique, la Maintenance industrielle, la Comptabilité et gestion, le Commerce, la Gestion des PME, la Construction, les Systèmes électroniques, l'Hôtellerie et d'autres domaines techniques ou tertiaires.",
         conditions: "L'accès se fait après l'obtention du baccalauréat ou d'un diplôme équivalent, dans les séries admises pour la spécialité demandée. La sélection s'effectue selon les modalités officielles de la campagne d'admission, notamment l'étude du dossier et le classement des candidatures. Il faut vérifier les spécialités ouvertes et les conditions de chaque établissement.",
