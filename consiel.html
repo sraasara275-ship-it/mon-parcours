@@ -36,6 +36,29 @@
 
             <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">
                 <i class="fa-solid fa-bars"></i>
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        const menuToggle = document.getElementById("menuToggle");
+                        const navLinks = document.getElementById("navLinks");
+
+                        if (!menuToggle || !navLinks) return;
+
+                        menuToggle.addEventListener("click", function () {
+                            const ouvert = navLinks.classList.toggle("ouvert");
+
+                            menuToggle.innerHTML = ouvert
+                                ? '<i class="fa-solid fa-xmark"></i>'
+                                : '<i class="fa-solid fa-bars"></i>';
+                        });
+
+                        navLinks.querySelectorAll("a").forEach(function (lien) {
+                            lien.addEventListener("click", function () {
+                                navLinks.classList.remove("ouvert");
+                                menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                            });
+                        });
+                    });
+                </script>
             </button>
 
             <ul class="nav-links" id="navLinks">

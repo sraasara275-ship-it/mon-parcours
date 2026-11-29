@@ -729,3 +729,57 @@ if (nomEtablissement) {
     }
 
 }
+
+
+/* =====================================
+   MENU MOBILE - MON PARCOURS
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    if (menuToggle && navLinks && !menuToggle.dataset.menuInit) {
+
+        menuToggle.dataset.menuInit = "true";
+
+        menuToggle.addEventListener("click", function () {
+
+            const ouvert = navLinks.classList.toggle("ouvert");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                ouvert ? "true" : "false"
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                ouvert ? "Fermer le menu" : "Ouvrir le menu"
+            );
+
+            menuToggle.innerHTML = ouvert
+                ? '<i class="fa-solid fa-xmark"></i>'
+                : '<i class="fa-solid fa-bars"></i>';
+
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (lien) {
+
+            lien.addEventListener("click", function () {
+
+                navLinks.classList.remove("ouvert");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Ouvrir le menu");
+
+                menuToggle.innerHTML =
+                    '<i class="fa-solid fa-bars"></i>';
+
+            });
+
+        });
+
+    }
+
+});
