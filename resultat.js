@@ -1,6 +1,4 @@
-/* =====================================
-   1. MENU MOBILE
-===================================== */
+
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
@@ -26,11 +24,6 @@ if (menuToggle && navLinks) {
 
 }
 
-
-/* =====================================
-   2. RÉCUPÉRER LES ÉLÉMENTS HTML
-===================================== */
-
 const donnees = localStorage.getItem("resultatOrientation");
 
 const graphique = document.getElementById("graphiqueCamembert");
@@ -43,10 +36,6 @@ const formationsElement = document.getElementById("formations");
 const contenuResultats = document.getElementById("contenuResultats");
 const messageVide = document.getElementById("messageVide");
 
-
-/* =====================================
-   3. INFORMATIONS DES DOMAINES
-===================================== */
 
 const domaines = {
 
@@ -164,10 +153,6 @@ const domaines = {
 };
 
 
-/* =====================================
-   4. AFFICHER UN MESSAGE SI AUCUN RÉSULTAT
-===================================== */
-
 function afficherMessageVide() {
 
     if (contenuResultats) {
@@ -180,10 +165,6 @@ function afficherMessageVide() {
 
 }
 
-
-/* =====================================
-   5. VÉRIFIER LES DONNÉES
-===================================== */
 
 if (!donnees) {
 
@@ -203,10 +184,6 @@ if (!donnees) {
             throw new Error("Données de résultats invalides.");
         }
 
-
-        /* =====================================
-           6. CALCULER LES POURCENTAGES
-        ===================================== */
 
         const pourcentages = resultat.pourcentages;
 
@@ -230,8 +207,6 @@ if (!donnees) {
 
         });
 
-
-        /* Aucun score valide */
         if (total <= 0) {
 
             afficherMessageVide();
@@ -246,10 +221,6 @@ if (!donnees) {
                 messageVide.hidden = true;
             }
 
-
-            /* =====================================
-               7. CRÉER LE DIAGRAMME CIRCULAIRE
-            ===================================== */
 
             const couleurs = [];
 
@@ -277,10 +248,6 @@ if (!donnees) {
             graphique.style.background =
                 `conic-gradient(${couleurs.join(", ")})`;
 
-
-            /* =====================================
-               8. AFFICHER LA LÉGENDE
-            ===================================== */
 
             legende.innerHTML = "";
 
@@ -325,10 +292,6 @@ if (!donnees) {
             });
 
 
-            /* =====================================
-               9. TROUVER LE DOMAINE RECOMMANDÉ
-            ===================================== */
-
             let domainesDominants = resultat.domainesDominants;
 
             if (
@@ -352,10 +315,6 @@ if (!donnees) {
             });
 
 
-            /* =====================================
-               10. AFFICHER LE PROFIL ET LES FORMATIONS
-            ===================================== */
-
             if (premierDomaine) {
 
                 const information = domaines[premierDomaine];
@@ -364,8 +323,6 @@ if (!donnees) {
 
                 domaineElement.textContent = information.nom;
 
-
-                /* Afficher les formations */
 
                 formationsElement.innerHTML = "";
 

@@ -585,8 +585,6 @@ if (listeEtablissements) {
     }
 
     listeEtablissements.innerHTML = "";
-
-    // Filtrer les établissements
     const etablissementsFiltres = baseEtablissements.filter(function(etablissement) {
 
         const filieresAcceptees =

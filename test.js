@@ -1,7 +1,4 @@
 
-/* =====================================
-   1. MENU SUR TELEPHONE
-===================================== */
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
@@ -35,10 +32,6 @@ if (menuToggle && navLinks) {
 
 }
 
-
-/* =====================================
-   2. CALCUL DES RESULTATS
-===================================== */
 
 const formulaire = document.getElementById("testForm");
 
@@ -74,7 +67,6 @@ if (formulaire) {
 
         });
 
-        // Vérifier les réponses
         if (questions.length !== 15 || reponses.length !== 15) {
 
             alert("Merci de répondre aux 15 questions avant de continuer.");
@@ -83,10 +75,9 @@ if (formulaire) {
 
         }
 
-        // Calculer le total
+
         const total = reponses.length;
 
-        // Calculer les pourcentages
         const pourcentages = {};
 
         Object.keys(scoresDomaines).forEach(function (domaine) {
@@ -96,7 +87,6 @@ if (formulaire) {
 
         });
 
-        // Arrondir les pourcentages pour obtenir 100 %
         const pourcentagesArrondis = {};
         const restes = [];
 
@@ -134,16 +124,12 @@ if (formulaire) {
             index++;
 
         }
-
-        // Trouver le domaine dominant
         const maximum = Math.max(...Object.values(scoresDomaines));
 
         const domainesDominants = Object.keys(scoresDomaines)
             .filter(function (domaine) {
                 return scoresDomaines[domaine] === maximum;
             });
-
-        // Préparer les résultats
         const resultat = {
 
             domaines: scoresDomaines,
@@ -153,14 +139,11 @@ if (formulaire) {
             reponses: reponses
 
         };
-
-        // Enregistrer les résultats
         localStorage.setItem(
             "resultatOrientation",
             JSON.stringify(resultat)
         );
 
-        // Aller vers la page des résultats
         window.location.href = "resultat.html";
 
     });

@@ -1,6 +1,4 @@
-/* =====================================
-   1. VARIABLES ET RESET
-===================================== */
+
 
 :root {
     --vert-fonce: #145b3b;
@@ -33,8 +31,6 @@ body {
     overflow-x: hidden;
     background: #f4faf4;
 }
-
-/* Police uniforme sur toute la page */
 body,
 button,
 input,
@@ -43,10 +39,6 @@ textarea {
     font-family: 'Poppins', sans-serif;
 }
 
-
-/* =====================================
-   2. FOND ANIMÉ
-===================================== */
 
 body::before {
     content: "";
@@ -113,14 +105,6 @@ body::after {
     }
 }
 
-
-/* =====================================
-   3. NAVBAR
-===================================== */
-
-/* =====================================
-   3. NAVBAR
-===================================== */
 
 .site-header {
     width: 100%;
@@ -224,10 +208,6 @@ body::after {
     cursor: pointer;
 }
 
-/* =====================================
-   4. CONTENU PRINCIPAL
-===================================== */
-
 .conteneur {
     width: 90%;
     max-width: 1200px;
@@ -261,10 +241,6 @@ body::after {
     font-size: 14px;
 }
 
-
-/* =====================================
-   5. CARTES DE RÉSULTATS
-===================================== */
 
 .carte-resultat {
     background: rgba(255, 255, 255, 0.94);
@@ -318,10 +294,6 @@ body::after {
 }
 
 
-/* =====================================
-   6. DIAGRAMME CIRCULAIRE
-===================================== */
-
 .graphique-section {
     text-align: center;
 }
@@ -373,10 +345,6 @@ body::after {
 }
 
 
-/* =====================================
-   7. LÉGENDE DES DOMAINES
-===================================== */
-
 .legende-domaines {
     max-width: 650px;
     margin: 20px auto 0;
@@ -425,10 +393,6 @@ body::after {
 }
 
 
-/* =====================================
-   8. DOMAINE RECOMMANDÉ
-===================================== */
-
 .domaine-carte {
     border-left: 5px solid var(--vert-principal);
 }
@@ -439,10 +403,6 @@ body::after {
     font-weight: 700;
 }
 
-
-/* =====================================
-   9. FORMATIONS
-===================================== */
 
 #formations {
     display: grid;
@@ -470,10 +430,6 @@ body::after {
     flex-shrink: 0;
 }
 
-
-/* =====================================
-   10. MESSAGE SANS RÉSULTAT
-===================================== */
 
 .message-vide {
     max-width: 650px;
@@ -508,10 +464,6 @@ body::after {
     margin-bottom: 25px;
 }
 
-
-/* =====================================
-   11. NOTE ET BOUTONS
-===================================== */
 
 .note {
     text-align: center;
@@ -549,10 +501,6 @@ body::after {
     box-shadow: 0 10px 25px rgba(40, 107, 67, 0.3);
 }
 
-
-/* =====================================
-   12. FOOTER COMMUN
-===================================== */
 
 .site-footer {
     position: relative;
@@ -691,10 +639,6 @@ body::after {
 }
 
 
-/* =====================================
-   13. RESPONSIVE TABLETTE
-===================================== */
-
 @media (max-width: 1000px) {
 
     .site-header {
@@ -718,10 +662,6 @@ body::after {
     }
 }
 
-
-/* =====================================
-   14. RESPONSIVE MOBILE
-===================================== */
 
 @media (max-width: 768px) {
 
@@ -837,11 +777,6 @@ body::after {
     }
 }
 
-
-/* =====================================
-   15. PETITS ÉCRANS
-===================================== */
-
 @media (max-width: 380px) {
 
     .logo {
@@ -870,11 +805,6 @@ body::after {
         font-size: 16px;
     }
 }
-
-
-/* =====================================
-   16. ACCESSIBILITÉ
-===================================== */
 
 @media (prefers-reduced-motion: reduce) {
 

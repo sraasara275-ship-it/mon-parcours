@@ -1,6 +1,4 @@
-/* =====================================
-   1. COULEURS ET BASE
-===================================== */
+
 
 :root {
     --vert-fonce: #145b3b;
@@ -33,11 +31,6 @@ body {
     overflow-x: hidden;
     background: #e9f5e8;
 }
-
-/* =====================================
-   2. FOND VERT ANIMÉ
-   (SANS IMAGE DE LA PAGE D'ACCUEIL)
-===================================== */
 
 body::before {
     content: "";
@@ -111,10 +104,6 @@ body::after {
     }
 }
 
-/* =====================================
-   3. BARRE DE NAVIGATION
-===================================== */
-
 .site-header {
     width: 100%;
     background: rgba(255, 255, 255, 0.91);
@@ -178,10 +167,6 @@ body::after {
     display: none;
 }
 
-/* =====================================
-   4. CONTENU PRINCIPAL
-===================================== */
-
 .conteneur {
     width: min(92%, 1000px);
     margin: 45px auto 70px;
@@ -228,10 +213,6 @@ body::after {
     color: var(--texte-doux);
 }
 
-/* =====================================
-   5. PARTIES DU TEST
-===================================== */
-
 .partie-test {
     margin-bottom: 38px;
 }
@@ -246,10 +227,6 @@ body::after {
     margin-bottom: 20px;
     line-height: 1.7;
 }
-
-/* =====================================
-   6. CARTES DES QUESTIONS
-===================================== */
 
 .question-card {
     background: rgba(255, 255, 255, 0.96);
@@ -275,10 +252,6 @@ body::after {
     margin-bottom: 14px;
 }
 
-/* =====================================
-   7. LISTES DÉROULANTES
-===================================== */
-
 .reponse {
     display: block;
     width: 100%;
@@ -302,10 +275,6 @@ body::after {
     border-color: var(--vert-principal);
     box-shadow: 0 0 0 3px rgba(61, 153, 96, 0.15);
 }
-
-/* =====================================
-   8. BOUTON DES RÉSULTATS
-===================================== */
 
 .bouton-resultat {
     text-align: center;
@@ -342,10 +311,6 @@ button[type="submit"]:hover {
     background: var(--vert-footer);
     transform: translateY(-2px);
 }
-
-/* =====================================
-   9. FOOTER IDENTIQUE À L'ACCUEIL
-===================================== */
 
 .site-footer {
     position: relative;
@@ -493,10 +458,6 @@ button[type="submit"]:hover {
     text-decoration: underline;
 }
 
-/* =====================================
-   10. RESPONSIVE - TABLETTE
-===================================== */
-
 @media (max-width: 1000px) {
 
     .navbar {
@@ -511,10 +472,6 @@ button[type="submit"]:hover {
         font-size: 12px;
     }
 }
-
-/* =====================================
-   11. RESPONSIVE - TÉLÉPHONE
-===================================== */
 
 @media (max-width: 700px) {
 
@@ -629,10 +586,6 @@ button[type="submit"]:hover {
         font-size: 31px;
     }
 }
-
-/* =====================================
-   12. ACCESSIBILITÉ
-===================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
