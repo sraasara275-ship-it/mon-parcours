@@ -1,5 +1,4 @@
 
-// 1. Fonction pour normaliser les textes
 function normaliser(texte = "") {
     return String(texte)
         .trim()
@@ -8,7 +7,6 @@ function normaliser(texte = "") {
         .replace(/[\u0300-\u036f]/g, "");
 }
 
-// 2. Base de données des 10 établissements publics
 const baseEtablissements = [
 
     {
@@ -365,7 +363,7 @@ const baseEtablissements = [
 
 
 ];
-// 3. Filières acceptées par établissement
+
 
   
 const filieresParEtablissement = {
@@ -556,7 +554,6 @@ const filieresParEtablissement = {
 
 
 
-// 4. Navigation depuis la page des filières
 
 const boutons = document.querySelectorAll(".choisir-btn");
 
@@ -573,7 +570,6 @@ boutons.forEach(function(bouton) {
 });
 
 
-// 5. Affichage des établissements selon la filière choisie
 
 const titreFiliere = document.getElementById("filiere-selectionnee");
 const listeEtablissements = document.getElementById("liste-etablissements");
@@ -603,13 +599,12 @@ if (listeEtablissements) {
     });
 
     
-// Afficher les établissements correspondants
+
 etablissementsFiltres.forEach(function(etablissement) {
 
     const carte = document.createElement("div");
     carte.className = "etablissement-card";
 
-    // Ajouter l'image comme arrière-plan
     carte.style.backgroundImage =
         `linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.05)),
          url("${etablissement.image}")`;
@@ -638,7 +633,6 @@ etablissementsFiltres.forEach(function(etablissement) {
 
 });
 
-    // Message si aucun établissement ne correspond
     if (etablissementsFiltres.length === 0) {
 
         listeEtablissements.textContent =
@@ -649,7 +643,7 @@ etablissementsFiltres.forEach(function(etablissement) {
 }
 
 
-// 6. Affichage de la page détails
+
 
 const nomEtablissement = document.getElementById("nom-etablissement");
 
@@ -668,7 +662,7 @@ if (nomEtablissement) {
 
         nomEtablissement.textContent = etablissement.nom;
 
-        // Afficher l'image
+    
         const image = document.getElementById("image-etablissement");
 
         if (image) {
@@ -676,7 +670,7 @@ if (nomEtablissement) {
             image.alt = etablissement.nom;
         }
 
-        // Afficher la filière choisie
+
         const filiereDetails = document.getElementById("filiere-details");
 
         if (filiereDetails) {
@@ -684,7 +678,6 @@ if (nomEtablissement) {
                 "Filière choisie : " + (filiere || "Non précisée");
         }
 
-        // Afficher les informations de l'établissement
         const champs = {
             "description-etablissement": etablissement.description,
             "formations": etablissement.formations,
@@ -705,7 +698,7 @@ if (nomEtablissement) {
 
         });
 
-        // Afficher le lien officiel
+        
         const lien = document.getElementById("lien-officiel");
 
         if (lien) {
@@ -731,9 +724,7 @@ if (nomEtablissement) {
 }
 
 
-/* =====================================
-   MENU MOBILE - MON PARCOURS
-===================================== */
+
 
 document.addEventListener("DOMContentLoaded", function () {
 
